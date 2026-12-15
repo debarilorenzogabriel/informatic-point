@@ -96,22 +96,24 @@ const BibleNotesDemo = () => {
   );
 };
 
-const FeaturedProducts = () => (
-  <section id="prodotti-di-punta" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:py-20 sm:px-8 lg:py-24">
-    <SectionHeading eyebrow="Prodotti di punta" title="DiCoAuto e Bible Notes, da provare subito"
-      subtitle="Demo interattive simulate, non screenshot: compila i campi e vedi il flusso. I repository reali sono su GitHub." />
+const FeaturedProducts = ({ compact = false }) => (
+  <section id="prodotti-di-punta" className={`mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-8 ${compact ? "py-14 sm:py-16" : "py-16 sm:py-20 lg:py-24"}`}>
+    <SectionHeading eyebrow="Lavori" title={compact ? "Prova i miei prodotti" : "DiCoAuto e Bible Notes, da provare subito"}
+      subtitle={compact ? "Preview interattive dei prodotti reali: tocca e compila." : "Demo interattive simulate, non screenshot: compila i campi e vedi il flusso. I repository reali sono su GitHub."} />
     <div className="mt-10 grid gap-5 sm:gap-6 lg:grid-cols-2">
       {FEATURED_PRODUCTS.map((product, i) => (
         <Reveal key={product.id} delay={i * 0.1} className="h-full">
           <article className="flex h-full flex-col min-w-0 overflow-hidden rounded-[1.6rem] border border-slate-200 bg-white p-5 shadow-[0_20px_50px_-34px_rgba(7,20,38,.45)] transition hover:border-brand/50 hover:shadow-premium sm:p-7">
-            <span className="inline-flex w-fit rounded-full bg-brand/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-brand-dark">{product.badge}</span>
-            <h3 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-ink">{product.name}</h3>
+            {!compact && <span className="inline-flex w-fit rounded-full bg-brand/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-brand-dark">{product.badge}</span>}
+            <h3 className={`${compact ? "" : "mt-4 "}font-display text-3xl font-extrabold tracking-tight text-ink`}>{product.name}</h3>
             <p className="mt-1 font-semibold text-brand-dark">{product.tagline}</p>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">{product.description}</p>
+            {!compact && <p className="mt-3 text-sm leading-relaxed text-slate-600">{product.description}</p>}
             <div className="device-frame mt-6 min-w-0"><div className="mb-2 flex items-center gap-1.5 px-2 pt-1" aria-hidden="true"><span className="h-2 w-2 rounded-full bg-[#FFB454]"/><span className="h-2 w-2 rounded-full bg-brand-cyan"/><span className="h-2 w-2 rounded-full bg-iris"/></div>{product.id === "dicoauto" ? <DiCoAutoDemo /> : <BibleNotesDemo />}</div>
-            <ul className="mt-6 flex-1 space-y-2 text-sm text-slate-700">
-              {product.features.map((f) => <li key={f} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" />{f}</li>)}
-            </ul>
+            {!compact && (
+              <ul className="mt-6 flex-1 space-y-2 text-sm text-slate-700">
+                {product.features.map((f) => <li key={f} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" />{f}</li>)}
+              </ul>
+            )}
             <a href={product.link} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center justify-center gap-2 bg-brand-gradient rounded-full px-6 py-3 text-sm font-bold text-white shadow-glow transition hover:brightness-110 active:scale-95">
               {product.linkLabel}<ArrowUpRight className="h-4 w-4" />
             </a>
