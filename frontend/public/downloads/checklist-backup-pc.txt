@@ -1,0 +1,7 @@
+INFORMATIC POINT - CHECKLIST BACKUP PC
+[ ] Elenca cartelle importanti: documenti, foto, fatture, progetti
+[ ] Copia su disco esterno o cloud, non solo sullo stesso PC
+[ ] Controlla data dell'ultimo backup ogni mese
+[ ] Prova ad aprire alcuni file dal backup
+[ ] Salva password in un gestore password, non in un file di testo
+[ ] Aggiorna sistema e antivirus

@@ -106,6 +106,7 @@ export const Footer = () => {
             © {year} {BUSINESS.name} · {BUSINESS.city} {BUSINESS.province} ·{" "}
             {BUSINESS.piva}
           </p>
+          <Link to="/casi-studio" className="transition-colors hover:text-brand-cyan">Casi studio</Link>
           <Link
             to="/privacy-policy"
             data-testid="footer-privacy-link"

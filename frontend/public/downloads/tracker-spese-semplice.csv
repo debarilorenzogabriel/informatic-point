@@ -1,0 +1,4 @@
+Data,Categoria,Descrizione,Entrate,Uscite,Saldo riga
+2026-01-01,Esempio,Vendita esempio,100,0,=D2-E2
+2026-01-02,Esempio,Spesa esempio,0,25,=D3-E3
+,TOTALE,,=SUM(D2:D3),=SUM(E2:E3),=SUM(F2:F3)

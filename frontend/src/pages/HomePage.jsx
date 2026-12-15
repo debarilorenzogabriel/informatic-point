@@ -16,6 +16,7 @@ import PricingSection from "@/components/PricingSection";
 import QuoteCalculator from "@/components/QuoteCalculator";
 import MaintenancePlans from "@/components/MaintenancePlans";
 import FaqSection from "@/components/FaqSection";
+import { BookingCall, Downloads, ExploreLinks } from "@/components/GrowthSections";
 
 const heroLines = ["La tecnologia che ", "fa crescere ", "la tua attività."];
 
@@ -238,6 +239,9 @@ const HomePage = () => {
       <PricingSection />
       <QuoteCalculator />
       <MaintenancePlans />
+      <ExploreLinks />
+      <Downloads />
+      <BookingCall />
       <FaqSection />
       <section className="border-y border-slate-200 bg-white">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:py-16 sm:px-8">

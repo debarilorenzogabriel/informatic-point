@@ -37,7 +37,9 @@ export const NAV_LINKS = [
   { label: "Servizi", path: "/servizi" },
   { label: "Portfolio", path: "/portfolio" },
   { label: "Chi sono", path: "/chi-sono" },
+  { label: "Guide", path: "/guide" },
   { label: "Contatti", path: "/contatti" },
+  { label: "EN", path: "/en" },
 ];
 
 export const MARQUEE_ITEMS = [

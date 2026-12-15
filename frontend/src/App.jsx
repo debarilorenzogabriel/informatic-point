@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
 import { Component, Suspense, lazy } from "react";
 import Header from "@/components/Header";
@@ -39,6 +39,14 @@ class ErrorBoundary extends Component {
   }
 }
 
+const GrowthPagesWrapper = ({ page }) => {
+  const [mod, setMod] = useState(null);
+  useEffect(() => { import("@/pages/GrowthPages").then(setMod); }, []);
+  if (!mod) return <p className="px-5 py-32 text-center text-sm" role="status">Caricamento…</p>;
+  const C = { service: mod.ServiceDetailPage, guides: mod.GuidesPage, guide: mod.GuideDetailPage, cases: mod.CaseStudiesPage, en: mod.EnglishPage }[page];
+  return <C />;
+};
+
 const App = () => {
   useLenis();
 
@@ -53,7 +61,7 @@ const App = () => {
           Salta al contenuto
         </a>
         <Header />
-        <main id="contenuto" className="min-h-screen overflow-x-clip pb-24 sm:pb-0">
+        <main id="contenuto" tabIndex="-1" className="min-h-screen overflow-x-clip pb-24 sm:pb-0">
           <Suspense fallback={<p className="px-5 py-32 text-center text-sm text-slate-700" role="status">Caricamento…</p>}>
             <Routes>
               <Route path="/" element={<HomePage />} />
@@ -62,6 +70,11 @@ const App = () => {
               <Route path="/chi-sono" element={<ChiSonoPage />} />
               <Route path="/contatti" element={<ContattiPage />} />
               <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+              <Route path="/servizi/:slug" element={<GrowthPagesWrapper page="service" />} />
+              <Route path="/guide" element={<GrowthPagesWrapper page="guides" />} />
+              <Route path="/guide/:slug" element={<GrowthPagesWrapper page="guide" />} />
+              <Route path="/casi-studio" element={<GrowthPagesWrapper page="cases" />} />
+              <Route path="/en" element={<GrowthPagesWrapper page="en" />} />
               <Route path="*" element={<HomePage />} />
             </Routes>
           </Suspense>
