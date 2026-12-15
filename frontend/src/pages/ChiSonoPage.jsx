@@ -1,6 +1,7 @@
 import { Target, MapPin, GraduationCap } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
 import { VALUES, STACK_CHIPS, IMAGES } from "@/data/site";
+import { LORENZO_PHOTO } from "@/data/lorenzoPhoto";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
 import CTABanner from "@/components/CTABanner";
@@ -74,7 +75,7 @@ export const ChiSonoPage = () => {
                 aria-hidden="true"
               />
               <img
-                src={`${import.meta.env.BASE_URL}lorenzo-de-bari.jpg`}
+                src={LORENZO_PHOTO}
                 alt="Lorenzo Gabriel de Bari, fondatore di Informatic Point"
                 loading="lazy" decoding="async"
                 width="640"
