@@ -5,12 +5,14 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { useLenis } from "@/hooks/useLenis";
+import { installLocalAnalytics } from "@/lib/analytics";
 const HomePage = lazy(() => import("@/pages/HomePage"));
 const ServiziPage = lazy(() => import("@/pages/ServiziPage"));
 const PortfolioPage = lazy(() => import("@/pages/PortfolioPage"));
 const ChiSonoPage = lazy(() => import("@/pages/ChiSonoPage"));
 const ContattiPage = lazy(() => import("@/pages/ContattiPage"));
 const PrivacyPolicyPage = lazy(() => import("@/pages/PrivacyPolicyPage"));
+const LocalStatsPage = lazy(() => import("@/pages/LocalStatsPage"));
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -49,6 +51,7 @@ const GrowthPagesWrapper = ({ page }) => {
 
 const App = () => {
   useLenis();
+  useEffect(() => installLocalAnalytics(), []);
 
   return (
     <ErrorBoundary>
@@ -74,6 +77,7 @@ const App = () => {
               <Route path="/guide" element={<GrowthPagesWrapper page="guides" />} />
               <Route path="/guide/:slug" element={<GrowthPagesWrapper page="guide" />} />
               <Route path="/casi-studio" element={<GrowthPagesWrapper page="cases" />} />
+              <Route path="/statistiche-locali" element={<LocalStatsPage />} />
               <Route path="/en" element={<GrowthPagesWrapper page="en" />} />
               <Route path="*" element={<HomePage />} />
             </Routes>

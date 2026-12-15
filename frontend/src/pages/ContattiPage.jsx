@@ -1,10 +1,10 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Phone, Mail, MessageCircle, MapPin, Clock3, Send } from "lucide-react";
 import { toast, Toaster } from "sonner";
 import { useSEO } from "@/hooks/useSEO";
 import { BUSINESS, MAINTENANCE_PLANS, PRICING, SERVICES } from "@/data/site";
-import { WA_DEFAULT, telLink, waLink, formMailto } from "@/lib/contact";
+import { WA_DEFAULT, telLink, waLink, formMailto, CONTACT_ENDPOINT, sendContactEmail } from "@/lib/contact";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
 import CTABanner from "@/components/CTABanner";
@@ -57,6 +57,8 @@ export const ContattiPage = () => {
     consent: false,
   }));
   const [errors, setErrors] = useState({});
+  const [company, setCompany] = useState("");
+  const startedAt = useRef(Date.now());
 
   const set = (key) => (e) => {
     const value = key === "consent" ? e.target.checked : e.target.value;
@@ -64,7 +66,8 @@ export const ContattiPage = () => {
     if (errors[key]) setErrors({ ...errors, [key]: undefined });
   };
 
-  const dispatch = (mode) => {
+  const dispatch = async (mode) => {
+    if (company || Date.now() - startedAt.current < 3000) { toast.error("Invio bloccato dai controlli antispam: riprova tra qualche secondo."); return; }
     const found = validate(form);
     setErrors(found);
     if (Object.keys(found).length > 0) {
@@ -74,6 +77,9 @@ export const ContattiPage = () => {
     if (mode === "whatsapp") {
       window.open(waLink(formMessage(form)), "_blank");
       toast.success("WhatsApp aperto con il messaggio precompilato: premi invio!");
+    } else if (CONTACT_ENDPOINT) {
+      try { await sendContactEmail(form); toast.success("Richiesta inviata via e-mail. Ti ricontatterò al più presto."); }
+      catch { window.location.href = formMailto(form); toast.error("Invio diretto non riuscito: apro il tuo client e-mail."); }
     } else {
       window.location.href = formMailto(form);
       toast.success("Il tuo client e-mail si aprirà con il messaggio pronto.");
@@ -131,6 +137,7 @@ export const ContattiPage = () => {
               data-testid="contact-form"
               className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9"
             >
+              <div className="hidden" aria-hidden="true"><label>Non compilare<input tabIndex="-1" autoComplete="off" value={company} onChange={(e)=>setCompany(e.target.value)} /></label></div>
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="name" className="mb-1.5 block text-sm font-semibold text-ink">

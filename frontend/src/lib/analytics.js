@@ -1,0 +1,5 @@
+const KEY="ip_local_counts_v1";
+export const readLocalCounts=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{total:{},byDay:{}}}catch{return{total:{},byDay:{}}}};
+export const trackLocal=(event)=>{try{const d=readLocalCounts();const day=new Date().toISOString().slice(0,10);d.total[event]=(d.total[event]||0)+1;d.byDay[day]=d.byDay[day]||{};d.byDay[day][event]=(d.byDay[day][event]||0)+1;localStorage.setItem(KEY,JSON.stringify(d))}catch{}};
+export const resetLocalCounts=()=>{try{localStorage.removeItem(KEY)}catch{}};
+export const installLocalAnalytics=()=>{const h=(e)=>{const a=e.target.closest?.("a,button");if(!a)return;const href=a.getAttribute?.("href")||"";if(href.includes("wa.me"))trackLocal("whatsapp");else if(a.hasAttribute?.("download")||/\.(csv|pdf|txt|xlsx)(\?|$)/i.test(href))trackLocal("download");else if(href.includes("/contatti")||/preventivo/i.test(a.textContent||""))trackLocal("preventivo")};document.addEventListener("click",h,true);return()=>document.removeEventListener("click",h,true)};

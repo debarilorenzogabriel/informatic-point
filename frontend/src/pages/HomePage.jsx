@@ -16,6 +16,7 @@ import PricingSection from "@/components/PricingSection";
 import QuoteCalculator from "@/components/QuoteCalculator";
 import MaintenancePlans from "@/components/MaintenancePlans";
 import FaqSection from "@/components/FaqSection";
+import GoogleReviews from "@/components/GoogleReviews";
 import { BookingCall, Downloads, ExploreLinks } from "@/components/GrowthSections";
 
 const heroLines = ["La tecnologia che ", "fa crescere ", "la tua attività."];
@@ -252,6 +253,7 @@ const HomePage = () => {
           </ul>
         </div>
       </section>
+      <GoogleReviews />
       <CTABanner />
     </>
   );

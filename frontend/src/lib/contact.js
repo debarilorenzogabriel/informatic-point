@@ -35,3 +35,13 @@ export const formMailto = (form) =>
     subject: `Richiesta di preventivo — ${form.service}`,
     body: buildFormMessage(form),
   });
+
+/* Endpoint modulo email: vuoto = disattivato, fallback WhatsApp/mailto.
+   Quando Lorenzo sceglie un servizio (es. Formspree/Web3Forms/Worker), inserire qui l'URL HTTPS. */
+export const CONTACT_ENDPOINT = "";
+export const sendContactEmail = async (form) => {
+  if (!CONTACT_ENDPOINT) throw new Error("endpoint-not-configured");
+  const res = await fetch(CONTACT_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ ...form, subject: `Richiesta di preventivo — ${form.service}`, message: buildFormMessage(form) }) });
+  if (!res.ok) throw new Error(`contact-endpoint-${res.status}`);
+  return res;
+};

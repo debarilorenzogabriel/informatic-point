@@ -407,7 +407,7 @@ export const PRIVACY_SECTIONS = [
     id: "cookie",
     title: "5. Cookie",
     body: [
-      "Il sito non utilizza cookie di profilazione né strumenti di tracciamento di terze parti. Possono essere utilizzati esclusivamente cookie tecnici necessari al corretto funzionamento delle pagine, che non richiedono consenso.",
+      "Il sito non utilizza cookie di profilazione né strumenti di tracciamento di terze parti. Per capire in forma anonima quali pulsanti vengono usati, il browser salva localmente sul dispositivo (localStorage) semplici conteggi di clic WhatsApp, preventivo e download: questi dati non vengono trasmessi a Informatic Point né a terzi, non identificano l'utente e possono essere azzerati dalla pagina Statistiche locali o cancellando i dati del browser.",
     ],
   },
   {
@@ -426,6 +426,8 @@ export const PRIVACY_SECTIONS = [
     ],
   },
 ];
+
+export const GOOGLE_REVIEWS = { enabled: false, profileUrl: "", reviews: [] };
 
 export const IMAGES = {
   molfetta:
