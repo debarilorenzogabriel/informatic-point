@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import { Logo } from "./Logo";
-import { BUSINESS, NAV_LINKS, SERVICES } from "@/data/site";
+import { BUSINESS, NAV_LINKS } from "@/data/site";
 import { WA_DEFAULT, telLink } from "@/lib/contact";
 
 export const Footer = () => {
@@ -50,20 +50,14 @@ export const Footer = () => {
           </ul>
         </nav>
 
-        <div>
-          <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-brand">
-            Servizi
-          </h3>
+        <nav aria-label="Approfondisci">
+          <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-brand">Approfondisci</h3>
           <ul className="mt-4 space-y-2.5 text-sm">
-            {SERVICES.map((s) => (
-              <li key={s.id}>
-                <Link to="/servizi" className="transition-colors hover:text-brand-cyan">
-                  {s.title}
-                </Link>
-              </li>
+            {[["Guide e download gratuiti","/guide"],["Casi studio veri","/casi-studio"],["Privacy policy","/privacy-policy"]].map(([label,path])=>(
+              <li key={path}><Link to={path} className="transition-colors hover:text-brand-cyan">{label}</Link></li>
             ))}
           </ul>
-        </div>
+        </nav>
 
         <div>
           <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-brand">

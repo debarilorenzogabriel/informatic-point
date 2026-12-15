@@ -33,11 +33,9 @@ export const BUSINESS = {
 };
 
 export const NAV_LINKS = [
-  { label: "Home", path: "/" },
   { label: "Servizi", path: "/servizi" },
-  { label: "Portfolio", path: "/portfolio" },
+  { label: "Lavori", path: "/portfolio" },
   { label: "Chi sono", path: "/chi-sono" },
-  { label: "Guide", path: "/guide" },
   { label: "Contatti", path: "/contatti" },
   { label: "EN", path: "/en" },
 ];

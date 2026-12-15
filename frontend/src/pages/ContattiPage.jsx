@@ -8,6 +8,7 @@ import { WA_DEFAULT, telLink, waLink, formMailto, CONTACT_ENDPOINT, sendContactE
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
 import CTABanner from "@/components/CTABanner";
+import { BookingCall } from "@/components/GrowthSections";
 
 const SERVICE_OPTIONS = [...new Set([...PRICING.map((x) => x.name), ...MAINTENANCE_PLANS.map((x) => x.name), ...SERVICES.map((x) => x.title), "Altro"])];
 
@@ -344,6 +345,7 @@ export const ContattiPage = () => {
         </div>
       </section>
 
+      <BookingCall />
       <Toaster position="bottom-center" richColors closeButton />
       <CTABanner />
     </>

@@ -4,7 +4,6 @@ import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
 import ServiceCard from "@/components/ServiceCard";
 import CTABanner from "@/components/CTABanner";
-import DemoSection from "@/components/DemoSection";
 import PricingSection from "@/components/PricingSection";
 import QuoteCalculator from "@/components/QuoteCalculator";
 import MaintenancePlans from "@/components/MaintenancePlans";
@@ -69,7 +68,6 @@ export const ServiziPage = () => {
       <PricingSection />
       <QuoteCalculator />
       <MaintenancePlans />
-      <DemoSection />
       <FaqSection />
       <CTABanner />
     </>

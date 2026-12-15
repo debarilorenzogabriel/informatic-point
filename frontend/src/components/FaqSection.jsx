@@ -5,7 +5,7 @@ import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
 
 /* FAQ visibili: gli stessi testi sono nel JSON-LD FAQPage di index.html. */
-const FaqSection = () => (
+const FaqSection = ({ limit }) => (
   <section id="faq" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-8 sm:py-20 lg:py-24">
     <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
       <div>
@@ -26,7 +26,7 @@ const FaqSection = () => (
         </Reveal>
       </div>
       <div className="space-y-3">
-        {FAQ_ITEMS.map((item, i) => (
+        {(limit ? FAQ_ITEMS.slice(0, limit) : FAQ_ITEMS).map((item, i) => (
           <Reveal key={item.question} delay={(i % 3) * 0.05}>
             <details
               open={i === 0}

@@ -52,20 +52,6 @@ export const PortfolioPage = () => {
           ))}
         </div>
 
-        <Reveal delay={0.1}>
-          <div className="mt-12 flex flex-col items-center rounded-[2rem] bg-ink px-6 py-12 text-center">
-            <h2 className="font-display text-2xl font-bold text-paper">Vuoi qualcosa di simile per la tua attività?</h2>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-300">Raccontami cosa ti serve: ti dico onestamente se posso farlo, in quanto tempo e con quale budget indicativo.</p>
-            <div className="mt-8 flex flex-col gap-3.5 sm:flex-row">
-              <Link to="/contatti" className="inline-flex items-center justify-center gap-2 rounded-full bg-paper px-7 py-3.5 text-sm font-bold text-ink active:scale-95">
-                Richiedi un preventivo<ArrowRight className="h-4 w-4" />
-              </Link>
-              <a href={WA_DEFAULT} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/25 px-7 py-3.5 text-sm font-semibold text-paper active:scale-95">
-                <MessageCircle className="h-4 w-4" />Chiedi su WhatsApp
-              </a>
-            </div>
-          </div>
-        </Reveal>
       </section>
       <CTABanner />
     </>
