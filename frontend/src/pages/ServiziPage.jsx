@@ -6,6 +6,9 @@ import ServiceCard from "@/components/ServiceCard";
 import CTABanner from "@/components/CTABanner";
 import DemoSection from "@/components/DemoSection";
 import PricingSection from "@/components/PricingSection";
+import QuoteCalculator from "@/components/QuoteCalculator";
+import MaintenancePlans from "@/components/MaintenancePlans";
+import FaqSection from "@/components/FaqSection";
 
 export const ServiziPage = () => {
   useSEO({
@@ -64,7 +67,10 @@ export const ServiziPage = () => {
       </section>
 
       <PricingSection />
+      <QuoteCalculator />
+      <MaintenancePlans />
       <DemoSection />
+      <FaqSection />
       <CTABanner />
     </>
   );

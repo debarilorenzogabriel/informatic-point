@@ -13,6 +13,9 @@ import CTABanner from "@/components/CTABanner";
 import FeaturedProducts from "@/components/FeaturedProducts";
 import RestaurantPreview from "@/components/RestaurantPreview";
 import PricingSection from "@/components/PricingSection";
+import QuoteCalculator from "@/components/QuoteCalculator";
+import MaintenancePlans from "@/components/MaintenancePlans";
+import FaqSection from "@/components/FaqSection";
 
 const heroLines = ["La tecnologia che ", "fa crescere ", "la tua attività."];
 
@@ -158,20 +161,19 @@ const Why = () => (
 );
 
 const Demo = () => {
-  const [pages, setPages] = useState(5);
   const [rows, setRows] = useState([{n:"Vendite",v:1200},{n:"Spese",v:450},{n:"Nuovi contatti",v:38}]);
   const total = useMemo(()=>rows.reduce((a,r)=>a+Number(r.v||0),0),[rows]);
-  const estimate = 230 + pages*60;
+  const scrollToCalculator = () => document.getElementById("calcolatore")?.scrollIntoView({ behavior: "smooth", block: "start" });
   return (
     <section id="demo" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:py-20 sm:px-8">
       <SectionHeading align="center" eyebrow="Demo reali" title="Prova subito, senza registrarti" subtitle="Strumenti interattivi veri: cambia i valori e guarda il risultato in tempo reale." />
       <div className="mt-10 grid gap-4 sm:gap-6 lg:grid-cols-3">
         <div className="rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-[0_18px_45px_-32px_rgba(7,20,38,.4)] sm:p-7">
-          <h3 className="font-display text-xl font-bold">Calcolatore sito web</h3>
-          <p className="mt-2 text-sm text-slate-600">Pagine: <b>{pages}</b></p>
-          <input type="range" min="1" max="15" value={pages} onChange={e=>setPages(+e.target.value)} className="mt-4 w-full" />
-          <p className="mt-5 text-3xl font-extrabold">da €{estimate}</p>
-          <p className="text-xs text-slate-600">Stima orientativa, preventivo finale gratuito.</p>
+          <h3 className="font-display text-xl font-bold">Calcolatore preventivo</h3>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">Sito vetrina, landing, Excel, Android, automazioni o assistenza: scegli opzioni e quantità, con ogni costo in chiaro.</p>
+          <p className="mt-5 text-3xl font-extrabold">da €90</p>
+          <p className="text-xs text-slate-600">Basi trasparenti, stima orientativa e preventivo finale gratuito.</p>
+          <button type="button" onClick={scrollToCalculator} className="mt-5 inline-flex items-center gap-2 rounded-full bg-brand-gradient px-5 py-2.5 text-sm font-bold text-white shadow-glow transition hover:brightness-110 active:scale-95">Calcola la tua stima <ArrowRight className="h-4 w-4" /></button>
         </div>
         <div className="rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-[0_18px_45px_-32px_rgba(7,20,38,.4)] sm:p-7">
           <h3 className="font-display text-xl font-bold">Tracker live</h3>
@@ -234,6 +236,9 @@ const HomePage = () => {
       <FeaturedProducts />
       <RestaurantPreview />
       <PricingSection />
+      <QuoteCalculator />
+      <MaintenancePlans />
+      <FaqSection />
       <section className="border-y border-slate-200 bg-white">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:py-16 sm:px-8">
           <SectionHeading eyebrow="Dove lavoro" title="Servizi informatici a Molfetta e dintorni"

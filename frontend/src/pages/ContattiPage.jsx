@@ -3,13 +3,13 @@ import { Link, useLocation } from "react-router-dom";
 import { Phone, Mail, MessageCircle, MapPin, Clock3, Send } from "lucide-react";
 import { toast, Toaster } from "sonner";
 import { useSEO } from "@/hooks/useSEO";
-import { BUSINESS, PRICING, SERVICES } from "@/data/site";
+import { BUSINESS, MAINTENANCE_PLANS, PRICING, SERVICES } from "@/data/site";
 import { WA_DEFAULT, telLink, waLink, formMailto } from "@/lib/contact";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
 import CTABanner from "@/components/CTABanner";
 
-const SERVICE_OPTIONS = [...new Set([...PRICING.map((x) => x.name), ...SERVICES.map((x) => x.title), "Altro"])];
+const SERVICE_OPTIONS = [...new Set([...PRICING.map((x) => x.name), ...MAINTENANCE_PLANS.map((x) => x.name), ...SERVICES.map((x) => x.title), "Altro"])];
 
 const validate = (form) => {
   const errors = {};
@@ -46,11 +46,14 @@ export const ContattiPage = () => {
   }, [location.search]);
   const requestedService = query.get("servizio") || "";
   const requestedPrice = query.get("prezzo") || "";
+  const requestedDetail = query.get("dettaglio") || "";
   const [form, setForm] = useState(() => ({
     name: "", email: "", phone: "",
     service: SERVICE_OPTIONS.includes(requestedService) ? requestedService : SERVICES[0].title,
     price: requestedPrice,
-    message: requestedService ? `Ciao, sono interessato a: ${requestedService}${requestedPrice ? ` (${requestedPrice})` : ""}. ` : "",
+    message: requestedService
+      ? `Ciao, sono interessato a: ${requestedService}${requestedPrice ? ` (${requestedPrice})` : ""}.${requestedDetail ? `\n${requestedDetail}` : ""}\n`
+      : "",
     consent: false,
   }));
   const [errors, setErrors] = useState({});

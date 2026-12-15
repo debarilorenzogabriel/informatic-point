@@ -217,6 +217,82 @@ export const PRICING = [
   { id:"assistenza", name:"Assistenza informatica", price:"da €35/ora", detail:"PC, reti, configurazioni e supporto per privati e attività.", includes:["Diagnosi chiara","Intervento a Molfetta e dintorni","Preventivo prima di iniziare"] },
 ];
 
+
+export const MAINTENANCE_PLANS = [
+  {
+    id: "base", name: "Manutenzione Base", shortName: "Base", price: 29, priceLabel: "€29/mese",
+    detail: "Per tenere sito o strumento aggiornato senza pensarci ogni mese.",
+    includes: [
+      "Controllo mensile di aggiornamenti e funzionamento",
+      "Verifica backup, se applicabile al progetto",
+      "Piccole modifiche a testi o immagini fino a 30 minuti/mese",
+      "Supporto via WhatsApp o e-mail in orario lavorativo",
+      "Breve riepilogo delle attività svolte",
+    ],
+  },
+  {
+    id: "plus", name: "Manutenzione Plus", shortName: "Plus", price: 59, priceLabel: "€59/mese", recommended: true,
+    detail: "Per attività che aggiornano contenuti e vogliono un controllo più completo.",
+    includes: [
+      "Tutto il piano Base",
+      "Modifiche o assistenza fino a 1,5 ore/mese",
+      "Aggiornamento contenuti forniti dal cliente",
+      "Controllo mensile velocità, SEO di base e collegamenti",
+      "Verifica backup e report mensile più dettagliato",
+    ],
+  },
+  {
+    id: "pro", name: "Manutenzione Pro", shortName: "Pro", price: 99, priceLabel: "€99/mese",
+    detail: "Per chi usa sito, tracker o automazioni ogni settimana e vuole priorità.",
+    includes: [
+      "Tutto il piano Plus",
+      "Modifiche, assistenza o piccole ottimizzazioni fino a 3 ore/mese",
+      "Controlli di backup e sicurezza più frequenti, se applicabili",
+      "Gestione prioritaria delle richieste incluse nel piano",
+      "Consulenza mensile fino a 30 minuti, inclusa nelle 3 ore",
+    ],
+  },
+];
+
+export const FAQ_ITEMS = [
+  {
+    question: "Quanto costa un sito web?",
+    answer: "Una landing page parte da €290 e un sito vetrina da €590. Il calcolatore preventivo sul sito mostra una stima trasparente in base a pagine e opzioni; il preventivo finale è gratuito e viene confermato prima di iniziare.",
+  },
+  {
+    question: "Il preventivo è gratuito e senza impegno?",
+    answer: "Sì. Raccontami cosa ti serve tramite WhatsApp o il modulo contatti: ricevi una proposta con attività incluse, tempi stimati e prezzo. Puoi decidere con calma, senza impegno.",
+  },
+  {
+    question: "Quanto tempo serve per realizzare un progetto?",
+    answer: "Dipende da contenuti, funzioni e rapidità con cui ricevo testi, foto e accessi necessari. Nel preventivo indico una stima dei tempi prima di iniziare e ti aggiorno durante il lavoro.",
+  },
+  {
+    question: "Dominio, hosting e costi di terzi sono inclusi?",
+    answer: "Non sono inclusi salvo indicazione scritta nel preventivo. Ti aiuto a scegliere dominio e hosting adatti e, quando possibile, a intestare i servizi direttamente a te, così restano tuoi.",
+  },
+  {
+    question: "Posso aggiornare testi e foto dopo la consegna?",
+    answer: "Sì. In base al progetto posso preparare una gestione semplice oppure occuparmene io con un piano di manutenzione mensile da €29. Le nuove funzioni vengono sempre preventivate prima.",
+  },
+  {
+    question: "La manutenzione mensile è obbligatoria?",
+    answer: "No, è facoltativa. I piani Base, Plus e Pro costano rispettivamente €29, €59 e €99 al mese e includono controlli, backup quando applicabile e un monte ore chiaro per piccole modifiche o assistenza. Dominio, hosting, licenze e nuove funzioni non sono inclusi.",
+  },
+  {
+    question: "Lavori solo a Molfetta?",
+    answer: "Sono a Molfetta e lavoro anche a Bisceglie, Giovinazzo, Terlizzi, Ruvo di Puglia, Bitonto e Bari. Siti web, tracker Excel, app Android e automazioni possono essere seguiti anche a distanza in tutta Italia.",
+  },
+  {
+    question: "Come funziona l'assistenza informatica?",
+    answer: "L'assistenza parte da €35 all'ora. Prima spiego diagnosi, intervento proposto e costo stimato; ricambi, licenze e costi di terzi sono esclusi e vengono concordati prima dell'acquisto.",
+  },
+  {
+    question: "Puoi lavorare su un file Excel, un'app Android o un'automazione già esistente?",
+    answer: "Sì, dopo una breve analisi del materiale esistente. Tracker Excel e Sheets partono da €90, correzioni o piccole funzioni Android da €120 e automazioni o database da €150; se il lavoro è più ampio, lo preventiviamo prima.",
+  },
+];
+
 export const LOCAL_AREAS = ["Molfetta","Bisceglie","Giovinazzo","Terlizzi","Ruvo di Puglia","Bitonto","Bari"];
 
 export const PORTFOLIO_PROJECTS = [

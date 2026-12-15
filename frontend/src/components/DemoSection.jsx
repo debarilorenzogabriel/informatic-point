@@ -1,23 +1,10 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Calculator, LayoutDashboard, Table2, Wand2 } from "lucide-react";
+import { ArrowRight, LayoutDashboard, Table2, Wand2 } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
 
-/* Demo interattive con dati di esempio: nessun dato reale, nessuna testimonianza. */
-
-const QUOTE_BASE = {
-  sito: { label: "Sito / landing page", min: 150, max: 450 },
-  excel: { label: "Tracker Excel / Office", min: 40, max: 180 },
-  app: { label: "App Android / bug fix", min: 60, max: 300 },
-  automazione: { label: "Automazione Python / database", min: 50, max: 250 },
-};
-const QUOTE_EXTRA = [
-  { id: "contenuti", label: "Testi e contenuti da preparare", add: 40 },
-  { id: "dashboard", label: "Dashboard / report avanzati", add: 60 },
-  { id: "integrazioni", label: "Integrazioni (WhatsApp, mappe, API)", add: 50 },
-  { id: "urgente", label: "Consegna prioritaria", add: 40 },
-];
+/* Demo interattive con dati di esempio: nessun dato reale. */
 
 const TRACKER_ROWS = [
   { voce: "Materiali (esempio)", entrata: 0, uscita: 120 },
@@ -27,56 +14,6 @@ const TRACKER_ROWS = [
 ];
 
 const euro = (n) => n.toLocaleString("it-IT") + " €";
-
-const QuoteDemo = () => {
-  const [service, setService] = useState("sito");
-  const [extras, setExtras] = useState([]);
-  const toggle = (id) =>
-    setExtras((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
-  const range = useMemo(() => {
-    const base = QUOTE_BASE[service];
-    const add = QUOTE_EXTRA.filter((e) => extras.includes(e.id)).reduce((s, e) => s + e.add, 0);
-    return { min: base.min + add, max: base.max + add };
-  }, [service, extras]);
-
-  return (
-    <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_18px_45px_-32px_rgba(7,20,38,.4)] sm:p-7">
-      <div className="flex items-center gap-3">
-        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand-light to-iris-light text-brand-dark">
-          <Calculator className="h-5 w-5" />
-        </span>
-        <h3 className="font-display text-lg font-bold text-ink">Calcolatore preventivo</h3>
-      </div>
-      <label className="mt-6 block text-sm font-semibold text-slate-700">
-        Cosa ti serve?
-        <select
-          value={service}
-          onChange={(e) => setService(e.target.value)}
-          className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-ink outline-none focus:border-brand"
-        >
-          {Object.entries(QUOTE_BASE).map(([id, s]) => (
-            <option key={id} value={id}>{s.label}</option>
-          ))}
-        </select>
-      </label>
-      <div className="mt-4 space-y-2">
-        {QUOTE_EXTRA.map((e) => (
-          <label key={e.id} className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 px-4 py-3 text-sm text-slate-700 transition hover:border-brand/60">
-            <input type="checkbox" checked={extras.includes(e.id)} onChange={() => toggle(e.id)} className="h-4 w-4 accent-[#006BFF]" />
-            {e.label}
-          </label>
-        ))}
-      </div>
-      <p className="mt-6 rounded-2xl bg-ink px-5 py-4 text-center text-paper">
-        <span className="block text-xs uppercase tracking-[0.12em] text-slate-300">Stima indicativa</span>
-        <span className="font-display text-2xl font-extrabold">{euro(range.min)} – {euro(range.max)}</span>
-      </p>
-      <p className="mt-3 text-xs leading-relaxed text-slate-600">
-        Esempio orientativo, non un preventivo vincolante: il prezzo vero dipende dal progetto e te lo confermo prima di iniziare.
-      </p>
-    </div>
-  );
-};
 
 const TrackerDemo = () => {
   const totals = TRACKER_ROWS.reduce(
@@ -130,7 +67,7 @@ const TrackerDemo = () => {
 const BeforeAfter = () => {
   const [after, setAfter] = useState(true);
   return (
-    <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_18px_45px_-32px_rgba(7,20,38,.4)] sm:p-7 lg:col-span-2">
+    <div className="h-full rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_18px_45px_-32px_rgba(7,20,38,.4)] sm:p-7">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand-light to-iris-light text-brand-dark">
@@ -169,12 +106,11 @@ export const DemoSection = () => (
         align="center"
         eyebrow="Demo interattive"
         title="Prova con mano cosa posso costruire per te"
-        subtitle="Esempi funzionanti con dati fittizi: calcolatore preventivo, tracker con dashboard e restyling prima/dopo."
+        subtitle="Esempi funzionanti con dati fittizi: tracker con dashboard e restyling prima/dopo. Il calcolatore preventivo completo è qui sopra."
       />
       <div className="mt-12 grid gap-6 lg:grid-cols-2">
-        <Reveal><QuoteDemo /></Reveal>
-        <Reveal delay={0.1}><TrackerDemo /></Reveal>
-        <Reveal delay={0.15} className="lg:col-span-2"><BeforeAfter /></Reveal>
+        <Reveal><TrackerDemo /></Reveal>
+        <Reveal delay={0.1}><BeforeAfter /></Reveal>
       </div>
       <div className="mt-10 text-center">
         <Link to="/contatti" className="group inline-flex items-center gap-2 bg-brand-gradient rounded-full px-7 py-3.5 text-sm font-bold text-white shadow-glow transition hover:brightness-110">
