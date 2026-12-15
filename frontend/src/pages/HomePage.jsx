@@ -1,4 +1,4 @@
-﻿import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, MessageCircle, ShieldCheck, Sparkles } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
@@ -9,6 +9,7 @@ import ServiceCard from "@/components/ServiceCard";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
 import CTABanner from "@/components/CTABanner";
+import DemoSection from "@/components/DemoSection";
 
 const heroLines = ["La tecnologia che ", "fa crescere ", "la tua attività."];
 
@@ -60,7 +61,7 @@ const Hero = () => (
             transition={{ duration: 0.7, delay: 0.55 }}
             className="mt-6 max-w-xl text-base leading-relaxed text-slate-700 sm:text-lg"
           >
-            Siti web, assistenza informatica, grafica, CAD e software su misura
+            Siti web, app Android, Excel e Office su misura, database, automazioni, grafica, CAD e assistenza
             per privati, professionisti e piccole imprese. Un unico punto di
             riferimento digitale” semplice, solido e affidabile.
           </motion.p>
@@ -228,6 +229,7 @@ const HomePage = () => {
         </div>
       </section>
 
+      <DemoSection />
       <Why />
       <Testimonials />
       <CTABanner />

@@ -5,6 +5,12 @@ import {
   PenTool,
   DraftingCompass,
   AppWindow,
+  Table2,
+  Smartphone,
+  Database,
+  Bot,
+  ShoppingBag,
+  Wrench,
 } from "lucide-react";
 
 /* ------------------------------------------------------------------
@@ -43,6 +49,10 @@ export const MARQUEE_ITEMS = [
   "Grafica & Loghi",
   "CAD 2D / 3D",
   "Gestionali Custom",
+  "Excel & Office",
+  "App Android",
+  "Database SQL",
+  "Automazioni Python",
   "Molfetta · Puglia",
 ];
 
@@ -137,6 +147,96 @@ export const SERVICES = [
       "Interfaccia intuitiva, senza canoni inutili",
     ],
   },
+  {
+    id: "excel-office",
+    icon: Table2,
+    title: "Excel, Office e LibreOffice su Misura",
+    short: "Tracker, dashboard e documenti puliti che fanno i conti da soli.",
+    subtitle: "Fogli di calcolo, modelli Word/PowerPoint e report pronti all'uso.",
+    description:
+      "Creo tracker Excel e Google Sheets con formule funzionanti, menu a tendina, totali automatici e dashboard chiare. Sistemo anche documenti Word, presentazioni e file LibreOffice disordinati, rendendoli professionali e facili da aggiornare.",
+    features: [
+      "Tracker spese, fatture, magazzino e scadenze",
+      "Dashboard e grafici con dati di esempio",
+      "Modelli Office e LibreOffice riutilizzabili",
+      "Formule spiegate in modo semplice",
+    ],
+  },
+  {
+    id: "app-android",
+    icon: Smartphone,
+    title: "App Android e Correzioni Kotlin",
+    short: "Piccole app, nuove schermate e bug fix per progetti Android esistenti.",
+    subtitle: "Sviluppo Kotlin e Jetpack Compose, dal prototipo alla funzione finita.",
+    description:
+      "Sviluppo piccole app Android e aggiungo funzioni a progetti esistenti in Kotlin e Jetpack Compose: schermate, salvataggio dati locale, liste, promemoria e correzione di bug, con ambito e prezzo concordati prima di iniziare.",
+    features: [
+      "Bug fix e piccole funzioni su app esistenti",
+      "Nuove schermate Jetpack Compose",
+      "Dati locali, liste e promemoria",
+      "Prototipi per validare un'idea",
+    ],
+  },
+  {
+    id: "database-sql",
+    icon: Database,
+    title: "Database e SQL",
+    short: "Dati ordinati, ricerche rapide e report senza fogli infiniti.",
+    subtitle: "Progettazione database, query SQL e migrazione da Excel.",
+    description:
+      "Progetto database semplici e sicuri per clienti, prodotti, ordini e scadenze. Passo i tuoi dati da fogli Excel confusi a tabelle ordinate con ricerche, filtri e report pronti da consultare.",
+    features: [
+      "Struttura dati su misura",
+      "Query SQL e report automatici",
+      "Migrazione da Excel a database",
+      "Backup e controlli di coerenza",
+    ],
+  },
+  {
+    id: "automazioni-python",
+    icon: Bot,
+    title: "Automazioni Python",
+    short: "Piccoli programmi che eliminano il lavoro ripetitivo ogni giorno.",
+    subtitle: "Script per file, documenti, rinomine, report e attività ripetitive.",
+    description:
+      "Automatizzo attività noiose e ripetitive con Python: riordino file, generazione documenti, estrazione dati, rinomine in blocco e report periodici. Meno copia-incolla, meno errori, più tempo per il tuo lavoro vero.",
+    features: [
+      "Automazione documenti e report",
+      "Gestione e rinomina file in blocco",
+      "Estrazione e pulizia dati",
+      "Script semplici da riutilizzare",
+    ],
+  },
+  {
+    id: "ecommerce-landing",
+    icon: ShoppingBag,
+    title: "Landing Page ed E-commerce Base",
+    short: "Pagine che vendono un servizio e piccoli shop per iniziare a vendere online.",
+    subtitle: "Landing ad alta conversione e vetrine con catalogo e contatti rapidi.",
+    description:
+      "Creo landing page focalizzate su un servizio o prodotto e piccoli e-commerce base con catalogo, schede prodotto e contatti rapidi via WhatsApp o modulo. Ideali per partire online senza costi da grande piattaforma.",
+    features: [
+      "Landing page per campagne e servizi",
+      "Catalogo prodotti e schede chiare",
+      "Pulsanti WhatsApp e richieste rapide",
+      "SEO locale e velocità mobile",
+    ],
+  },
+  {
+    id: "manutenzione-siti",
+    icon: Wrench,
+    title: "Manutenzione e Restyling Siti",
+    short: "Il tuo sito è vecchio o lento? Lo rimetto in forma senza rifarlo da zero.",
+    subtitle: "Aggiornamenti, velocità, sicurezza base e nuovo look per siti esistenti.",
+    description:
+      "Aggiorno contenuti, correggo errori, miglioro velocità e aspetto di siti esistenti. Prima analizzo cosa funziona e cosa no, poi interveniamo solo dove serve davvero, con costi chiari.",
+    features: [
+      "Restyling grafico moderno",
+      "Velocità e ottimizzazione mobile",
+      "Aggiornamento testi, foto e servizi",
+      "Controlli base di sicurezza e backup",
+    ],
+  },
 ];
 
 export const WHY_POINTS = [
@@ -213,12 +313,14 @@ export const VALUES = [
 export const STACK_CHIPS = [
   "HTML · CSS · JavaScript",
   "React",
-  "WordPress",
+  "Kotlin · Jetpack Compose",
+  "Java · PHP",
   "Python",
+  "Excel · Office · LibreOffice",
+  "Database · SQL · MySQL",
   "AutoCAD",
   "Adobe Creative Suite",
   "Meta Business Suite",
-  "MySQL",
 ];
 
 export const PORTFOLIO_CATEGORIES = [
