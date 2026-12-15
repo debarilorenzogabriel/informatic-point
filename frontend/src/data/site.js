@@ -53,7 +53,47 @@ export const MARQUEE_ITEMS = [
   "App Android",
   "Database SQL",
   "Automazioni Python",
+  "DiCoAuto",
+  "Bible Notes",
   "Molfetta · Puglia",
+];
+
+/* Prodotti di punta: solo fatti verificabili dai repository pubblici. */
+export const FEATURED_PRODUCTS = [
+  {
+    id: "dicoauto",
+    badge: "Prodotto di punta",
+    name: "DiCoAuto",
+    tagline: "Dichiarazioni di conformità, senza caos tra i documenti",
+    description:
+      "Applicazione web locale per creare in modo semplice e organizzato le Dichiarazioni di conformità, con gestione dei documenti e apertura delle Dichiarazioni in PDF.",
+    features: [
+      "Creazione guidata delle Dichiarazioni di conformità",
+      "Gestione organizzata dei documenti",
+      "Apertura delle Dichiarazioni in PDF",
+      "Canale pubblico con installer e note di versione",
+    ],
+    demoSteps: ["Compila i dati", "Controlla la dichiarazione", "Apri il PDF"],
+    linkLabel: "Vedi DiCoAuto-Releases su GitHub",
+    link: "https://github.com/debarilorenzogabriel/DiCoAuto-Releases",
+  },
+  {
+    id: "bible-notes",
+    badge: "Prodotto di punta",
+    name: "Bible Notes",
+    tagline: "App Android per lo studio biblico e gli appunti",
+    description:
+      "App Android nativa in Kotlin e Jetpack Compose per prendere appunti in modo semplice e organizzato, con etichette e riferimenti biblici cliccabili.",
+    features: [
+      "Editor di note per lo studio personale",
+      "Etichette per organizzare gli appunti",
+      "Riferimenti biblici cliccabili",
+      "Apertura dei versetti in JW Library o su jw.org",
+    ],
+    demoSteps: ["Scrivi la nota", "Aggiungi un'etichetta", "Apri il riferimento"],
+    linkLabel: "Vedi Bible Notes su GitHub",
+    link: "https://github.com/debarilorenzogabriel/-bible-notes",
+  },
 ];
 
 export const SERVICES = [

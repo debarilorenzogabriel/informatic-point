@@ -7,6 +7,7 @@ import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
 import CTABanner from "@/components/CTABanner";
 import { LogoMark } from "@/components/Logo";
+import FeaturedProducts from "@/components/FeaturedProducts";
 
 export const PortfolioPage = () => {
   useSEO({
@@ -26,10 +27,12 @@ export const PortfolioPage = () => {
           <SectionHeading
             eyebrow="Portfolio"
             title="Lavori e case study"
-            subtitle="Una selezione dei progetti realizzati per privati, professionisti e aziende della zona."
+            subtitle="Prima i prodotti di punta DiCoAuto e Bible Notes, poi gli altri lavori in arrivo."
           />
         </div>
       </section>
+
+      <FeaturedProducts />
 
       <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8 lg:pb-28">
         <Reveal>
@@ -62,11 +65,10 @@ export const PortfolioPage = () => {
             </div>
             <FolderOpen className="mt-8 h-6 w-6 text-brand" />
             <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-              I primi progetti arrivano a breve
+              Altri progetti in arrivo
             </h2>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-600 sm:text-base">
-              Sto preparando i case study dei lavori più significativi. Nel
-              frattempo posso mostrarti esempi mirati in base a ciò che ti serve.
+              Sto preparando altri case study. Nel frattempo posso mostrarti esempi mirati in base a ciò che ti serve.
             </p>
             <div className="relative mt-8 flex flex-col gap-3.5 sm:flex-row">
               <Link

@@ -10,6 +10,7 @@ import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
 import CTABanner from "@/components/CTABanner";
 import DemoSection from "@/components/DemoSection";
+import FeaturedProducts from "@/components/FeaturedProducts";
 
 const heroLines = ["La tecnologia che ", "fa crescere ", "la tua attività."];
 
@@ -203,6 +204,7 @@ const HomePage = () => {
     <>
       <Hero />
       <Marquee />
+      <FeaturedProducts />
       <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
