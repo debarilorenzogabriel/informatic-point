@@ -5,17 +5,15 @@ import {
   PenTool,
   DraftingCompass,
   AppWindow,
-  Table2,
+  Table,
   Smartphone,
   Database,
   Bot,
-  ShoppingBag,
-  Wrench,
 } from "lucide-react";
 
 /* ------------------------------------------------------------------
    CONTENUTI DEL SITO — modifica solo questo file per aggiornare testi,
-   contatti, servizi, testimonianze e privacy policy.
+   contatti, servizi, privacy policy.
 ------------------------------------------------------------------- */
 
 export const BUSINESS = {
@@ -49,51 +47,7 @@ export const MARQUEE_ITEMS = [
   "Grafica & Loghi",
   "CAD 2D / 3D",
   "Gestionali Custom",
-  "Excel & Office",
-  "App Android",
-  "Database SQL",
-  "Automazioni Python",
-  "DiCoAuto",
-  "Bible Notes",
   "Molfetta · Puglia",
-];
-
-/* Prodotti di punta: solo fatti verificabili dai repository pubblici. */
-export const FEATURED_PRODUCTS = [
-  {
-    id: "dicoauto",
-    badge: "Prodotto di punta",
-    name: "DiCoAuto",
-    tagline: "Dichiarazioni di conformità, senza caos tra i documenti",
-    description:
-      "Applicazione web locale per creare in modo semplice e organizzato le Dichiarazioni di conformità, con gestione dei documenti e apertura delle Dichiarazioni in PDF.",
-    features: [
-      "Creazione guidata delle Dichiarazioni di conformità",
-      "Gestione organizzata dei documenti",
-      "Apertura delle Dichiarazioni in PDF",
-      "Canale pubblico con installer e note di versione",
-    ],
-    demoSteps: ["Compila i dati", "Controlla la dichiarazione", "Apri il PDF"],
-    linkLabel: "Vedi DiCoAuto-Releases su GitHub",
-    link: "https://github.com/debarilorenzogabriel/DiCoAuto-Releases",
-  },
-  {
-    id: "bible-notes",
-    badge: "Prodotto di punta",
-    name: "Bible Notes",
-    tagline: "App Android per lo studio biblico e gli appunti",
-    description:
-      "App Android nativa in Kotlin e Jetpack Compose per prendere appunti in modo semplice e organizzato, con etichette e riferimenti biblici cliccabili.",
-    features: [
-      "Editor di note per lo studio personale",
-      "Etichette per organizzare gli appunti",
-      "Riferimenti biblici cliccabili",
-      "Apertura dei versetti in JW Library o su jw.org",
-    ],
-    demoSteps: ["Scrivi la nota", "Aggiungi un'etichetta", "Apri il riferimento"],
-    linkLabel: "Vedi Bible Notes su GitHub",
-    link: "https://github.com/debarilorenzogabriel/-bible-notes",
-  },
 ];
 
 export const SERVICES = [
@@ -189,93 +143,30 @@ export const SERVICES = [
   },
   {
     id: "excel-office",
-    icon: Table2,
-    title: "Excel, Office e LibreOffice su Misura",
-    short: "Tracker, dashboard e documenti puliti che fanno i conti da soli.",
-    subtitle: "Fogli di calcolo, modelli Word/PowerPoint e report pronti all'uso.",
-    description:
-      "Creo tracker Excel e Google Sheets con formule funzionanti, menu a tendina, totali automatici e dashboard chiare. Sistemo anche documenti Word, presentazioni e file LibreOffice disordinati, rendendoli professionali e facili da aggiornare.",
-    features: [
-      "Tracker spese, fatture, magazzino e scadenze",
-      "Dashboard e grafici con dati di esempio",
-      "Modelli Office e LibreOffice riutilizzabili",
-      "Formule spiegate in modo semplice",
-    ],
+    icon: Table,
+    title: "Excel, Office e LibreOffice",
+    short: "Tracker, dashboard e documenti ordinati con formule che funzionano.",
+    subtitle: "Fogli di calcolo e documenti professionali su misura.",
+    description: "Tracker per budget, fatture, inventario e attività: formule, menu a tendina, totali e dashboard chiare in Excel, Google Sheets o LibreOffice.",
+    features: ["Formule e dashboard", "Menu a tendina e controlli", "Documenti Word/PowerPoint", "Esempi pronti all'uso"],
   },
   {
     id: "app-android",
     icon: Smartphone,
-    title: "App Android e Correzioni Kotlin",
-    short: "Piccole app, nuove schermate e bug fix per progetti Android esistenti.",
-    subtitle: "Sviluppo Kotlin e Jetpack Compose, dal prototipo alla funzione finita.",
-    description:
-      "Sviluppo piccole app Android e aggiungo funzioni a progetti esistenti in Kotlin e Jetpack Compose: schermate, salvataggio dati locale, liste, promemoria e correzione di bug, con ambito e prezzo concordati prima di iniziare.",
-    features: [
-      "Bug fix e piccole funzioni su app esistenti",
-      "Nuove schermate Jetpack Compose",
-      "Dati locali, liste e promemoria",
-      "Prototipi per validare un'idea",
-    ],
+    title: "App Android Kotlin",
+    short: "Nuove funzioni, correzioni e schermate moderne in Jetpack Compose.",
+    subtitle: "Sviluppo e manutenzione app Android.",
+    description: "Correzioni bug, nuove schermate e funzioni per app Android esistenti, con Kotlin e Jetpack Compose.",
+    features: ["Bug fix mirati", "Nuove schermate Compose", "Dati locali", "Test manuale"],
   },
   {
-    id: "database-sql",
+    id: "database-automazioni",
     icon: Database,
-    title: "Database e SQL",
-    short: "Dati ordinati, ricerche rapide e report senza fogli infiniti.",
-    subtitle: "Progettazione database, query SQL e migrazione da Excel.",
-    description:
-      "Progetto database semplici e sicuri per clienti, prodotti, ordini e scadenze. Passo i tuoi dati da fogli Excel confusi a tabelle ordinate con ricerche, filtri e report pronti da consultare.",
-    features: [
-      "Struttura dati su misura",
-      "Query SQL e report automatici",
-      "Migrazione da Excel a database",
-      "Backup e controlli di coerenza",
-    ],
-  },
-  {
-    id: "automazioni-python",
-    icon: Bot,
-    title: "Automazioni Python",
-    short: "Piccoli programmi che eliminano il lavoro ripetitivo ogni giorno.",
-    subtitle: "Script per file, documenti, rinomine, report e attività ripetitive.",
-    description:
-      "Automatizzo attività noiose e ripetitive con Python: riordino file, generazione documenti, estrazione dati, rinomine in blocco e report periodici. Meno copia-incolla, meno errori, più tempo per il tuo lavoro vero.",
-    features: [
-      "Automazione documenti e report",
-      "Gestione e rinomina file in blocco",
-      "Estrazione e pulizia dati",
-      "Script semplici da riutilizzare",
-    ],
-  },
-  {
-    id: "ecommerce-landing",
-    icon: ShoppingBag,
-    title: "Landing Page ed E-commerce Base",
-    short: "Pagine che vendono un servizio e piccoli shop per iniziare a vendere online.",
-    subtitle: "Landing ad alta conversione e vetrine con catalogo e contatti rapidi.",
-    description:
-      "Creo landing page focalizzate su un servizio o prodotto e piccoli e-commerce base con catalogo, schede prodotto e contatti rapidi via WhatsApp o modulo. Ideali per partire online senza costi da grande piattaforma.",
-    features: [
-      "Landing page per campagne e servizi",
-      "Catalogo prodotti e schede chiare",
-      "Pulsanti WhatsApp e richieste rapide",
-      "SEO locale e velocità mobile",
-    ],
-  },
-  {
-    id: "manutenzione-siti",
-    icon: Wrench,
-    title: "Manutenzione e Restyling Siti",
-    short: "Il tuo sito è vecchio o lento? Lo rimetto in forma senza rifarlo da zero.",
-    subtitle: "Aggiornamenti, velocità, sicurezza base e nuovo look per siti esistenti.",
-    description:
-      "Aggiorno contenuti, correggo errori, miglioro velocità e aspetto di siti esistenti. Prima analizzo cosa funziona e cosa no, poi interveniamo solo dove serve davvero, con costi chiari.",
-    features: [
-      "Restyling grafico moderno",
-      "Velocità e ottimizzazione mobile",
-      "Aggiornamento testi, foto e servizi",
-      "Controlli base di sicurezza e backup",
-    ],
+    title: "Database e Automazioni",
+    short: "SQL, MySQL e script Python per eliminare lavoro ripetitivo.",
+    subtitle: "Dati in ordine e processi automatici.",
+    description: "Database SQL/MySQL, importazioni, report e automazioni Python/JavaScript per risparmiare tempo ogni settimana.",
+    features: ["Database SQL/MySQL", "Automazioni Python", "Report automatici", "Integrazioni API"],
   },
 ];
 
@@ -298,27 +189,6 @@ export const WHY_POINTS = [
   },
 ];
 
-/* Testimonianze di esempio — sostituiscile con recensioni reali dei clienti */
-export const TESTIMONIALS = [
-  {
-    quote:
-      "Rapido, preciso e chiaro nelle spiegazioni. Il sito della mia attività ora si vede bene da telefono e porta davvero nuovi clienti.",
-    name: "Marco L.",
-    role: "Ristoratore, Molfetta",
-  },
-  {
-    quote:
-      "Assistenza risoluta in giornata quando il computer dello studio si è bloccato. Un punto di riferimento serio e affidabile.",
-    name: "Anna B.",
-    role: "Studio commerciale",
-  },
-  {
-    quote:
-      "Il gestionale su misura ci ha fatto risparmiare ore di lavoro ogni settimana. Consigliatissimo a chi ha bisogno di ordine.",
-    name: "Giuseppe R.",
-    role: "Piccola impresa edile",
-  },
-];
 
 export const PROCESS_STEPS = [
   {
@@ -353,14 +223,12 @@ export const VALUES = [
 export const STACK_CHIPS = [
   "HTML · CSS · JavaScript",
   "React",
-  "Kotlin · Jetpack Compose",
-  "Java · PHP",
+  "WordPress",
   "Python",
-  "Excel · Office · LibreOffice",
-  "Database · SQL · MySQL",
   "AutoCAD",
   "Adobe Creative Suite",
   "Meta Business Suite",
+  "MySQL",
 ];
 
 export const PORTFOLIO_CATEGORIES = [

@@ -1,16 +1,15 @@
-import { Link } from "react-router-dom";
+import { useMemo, useState } from "react";
+﻿import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, MessageCircle, ShieldCheck, Sparkles } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
-import { SERVICES, WHY_POINTS, TESTIMONIALS, IMAGES } from "@/data/site";
+import { SERVICES, WHY_POINTS, IMAGES } from "@/data/site";
 import { WA_DEFAULT } from "@/lib/contact";
 import Marquee from "@/components/Marquee";
 import ServiceCard from "@/components/ServiceCard";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
 import CTABanner from "@/components/CTABanner";
-import DemoSection from "@/components/DemoSection";
-import FeaturedProducts from "@/components/FeaturedProducts";
 
 const heroLines = ["La tecnologia che ", "fa crescere ", "la tua attività."];
 
@@ -62,7 +61,7 @@ const Hero = () => (
             transition={{ duration: 0.7, delay: 0.55 }}
             className="mt-6 max-w-xl text-base leading-relaxed text-slate-700 sm:text-lg"
           >
-            Siti web, app Android, Excel e Office su misura, database, automazioni, grafica, CAD e assistenza
+            Siti web, assistenza informatica, grafica, CAD e software su misura
             per privati, professionisti e piccole imprese. Un unico punto di
             riferimento digitale” semplice, solido e affidabile.
           </motion.p>
@@ -155,43 +154,40 @@ const Why = () => (
   </section>
 );
 
-const Testimonials = () => (
-  <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
-    <SectionHeading
-      align="center"
-      eyebrow="Testimonianze"
-      title="Dicono di Informatic Point"
-      subtitle="Clienti privati, professionisti e piccole imprese della nostra zona."
-    />
-    <div className="mt-12 grid gap-6 md:grid-cols-3">
-      {TESTIMONIALS.map((t, i) => (
-        <Reveal key={t.name} delay={i * 0.1} className="h-full">
-          <figure className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-brand/50 hover:shadow-lg hover:shadow-brand/10">
-            <div className="flex gap-1 text-amber-400" aria-label="Recensione a 5 stelle">
-              {Array.from({ length: 5 }).map((_, s) => (
-                <svg key={s} viewBox="0 0 20 20" className="h-4 w-4" fill="currentColor" aria-hidden="true">
-                  <path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.07 3.29a1 1 0 0 0 .95.69h3.46c.97 0 1.37 1.24.59 1.81l-2.8 2.03a1 1 0 0 0-.36 1.12l1.07 3.29c.3.92-.76 1.69-1.54 1.12l-2.8-2.03a1 1 0 0 0-1.18 0l-2.8 2.03c-.78.57-1.84-.2-1.54-1.12l1.07-3.29a1 1 0 0 0-.36-1.12L2.98 8.72c-.78-.57-.38-1.81.59-1.81h3.46a1 1 0 0 0 .95-.69L9.05 2.93Z" />
-                </svg>
-              ))}
-            </div>
-            <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-slate-700">
-              {t.quote}
-            </blockquote>
-            <figcaption className="mt-6 flex items-center gap-3 border-t border-slate-100 pt-5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-brand to-iris font-display text-sm font-bold text-white">
-                {t.name.charAt(0)}
-              </span>
-              <div>
-                <p className="text-sm font-bold text-ink">{t.name}</p>
-                <p className="text-xs text-slate-500">{t.role}</p>
-              </div>
-            </figcaption>
-          </figure>
-        </Reveal>
-      ))}
-    </div>
-  </section>
-);
+const Demo = () => {
+  const [pages, setPages] = useState(5);
+  const [rows, setRows] = useState([{n:"Vendite",v:1200},{n:"Spese",v:450},{n:"Nuovi contatti",v:38}]);
+  const total = useMemo(()=>rows.reduce((a,r)=>a+Number(r.v||0),0),[rows]);
+  const estimate = 250 + pages*60;
+  return (
+    <section id="demo" className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
+      <SectionHeading align="center" eyebrow="Demo reali" title="Prova subito, senza registrarti" subtitle="Strumenti interattivi veri: cambia i valori e guarda il risultato in tempo reale." />
+      <div className="mt-12 grid gap-6 lg:grid-cols-3">
+        <div className="rounded-3xl border bg-white p-7 shadow-sm">
+          <h3 className="font-display text-xl font-bold">Calcolatore sito web</h3>
+          <p className="mt-2 text-sm text-slate-600">Pagine: <b>{pages}</b></p>
+          <input type="range" min="1" max="15" value={pages} onChange={e=>setPages(+e.target.value)} className="mt-4 w-full" />
+          <p className="mt-5 text-3xl font-extrabold">da €{estimate}</p>
+          <p className="text-xs text-slate-500">Stima orientativa, preventivo finale gratuito.</p>
+        </div>
+        <div className="rounded-3xl border bg-white p-7 shadow-sm">
+          <h3 className="font-display text-xl font-bold">Tracker live</h3>
+          {rows.map((r,i)=>(<label key={r.n} className="mt-4 flex items-center justify-between gap-3 text-sm">{r.n}<input type="number" value={r.v} onChange={e=>setRows(rows.map((x,j)=>j===i?{...x,v:e.target.value}:x))} className="w-28 rounded-lg border px-3 py-2" /></label>))}
+          <p className="mt-5 text-2xl font-extrabold">Totale: {total}</p>
+          <p className="text-xs text-slate-500">Come un tracker Excel/Sheets: inserisci, calcola, visualizza.</p>
+        </div>
+        <div className="rounded-3xl bg-ink p-7 text-paper shadow-sm">
+          <h3 className="font-display text-xl font-bold">Prodotti reali</h3>
+          <p className="mt-3 text-sm text-slate-300"><b>DiCoAuto</b> e <b>Bible Notes</b>: software e app Android sviluppati e mantenuti da Lorenzo.</p>
+          <div className="mt-6 flex flex-col gap-3">
+            <a className="rounded-full bg-white px-5 py-3 text-center text-sm font-bold text-ink" href="https://github.com/debarilorenzogabriel" target="_blank" rel="noreferrer">Vedi i progetti su GitHub</a>
+            <Link className="rounded-full border border-white/30 px-5 py-3 text-center text-sm font-bold" to="/contatti">Richiedi una demo su misura</Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
 
 const HomePage = () => {
   useSEO({
@@ -204,7 +200,6 @@ const HomePage = () => {
     <>
       <Hero />
       <Marquee />
-      <FeaturedProducts />
       <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
@@ -231,9 +226,8 @@ const HomePage = () => {
         </div>
       </section>
 
-      <DemoSection />
       <Why />
-      <Testimonials />
+      <Demo />
       <CTABanner />
     </>
   );
