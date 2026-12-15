@@ -207,6 +207,25 @@ export const SERVICES = [
   },
 ];
 
+
+export const PRICING = [
+  { id:"landing", name:"Landing page", price:"da €290", detail:"Una pagina per presentare un servizio o raccogliere contatti.", includes:["Design responsive","Testi guidati e CTA WhatsApp","SEO di base"] },
+  { id:"vetrina", name:"Sito vetrina", price:"da €590", detail:"Sito aziendale completo per farsi trovare e contattare.", includes:["Fino a circa 6 pagine","Servizi, portfolio e contatti","SEO locale di base"] },
+  { id:"tracker", name:"Tracker Excel / Sheets", price:"da €90", detail:"Foglio con formule, totali e dashboard per il tuo lavoro.", includes:["Excel, Google Sheets o LibreOffice","Formule e menu a tendina","Esempi pronti all'uso"] },
+  { id:"android", name:"Fix / funzione Android", price:"da €120", detail:"Correzione bug o piccola funzione in app Kotlin esistente.", includes:["Analisi del problema","Kotlin / Jetpack Compose","Test manuale"] },
+  { id:"automazione", name:"Automazione / database", price:"da €150", detail:"Script, report o database per eliminare lavoro ripetitivo.", includes:["Python / JavaScript / SQL","Import ed export dati","Report automatici"] },
+  { id:"assistenza", name:"Assistenza informatica", price:"da €35/ora", detail:"PC, reti, configurazioni e supporto per privati e attività.", includes:["Diagnosi chiara","Intervento a Molfetta e dintorni","Preventivo prima di iniziare"] },
+];
+
+export const LOCAL_AREAS = ["Molfetta","Bisceglie","Giovinazzo","Terlizzi","Ruvo di Puglia","Bitonto","Bari"];
+
+export const PORTFOLIO_PROJECTS = [
+  { id:"dicoauto", category:"Software gestionale", name:"DiCoAuto", text:"Applicazione web locale per creare Dichiarazioni di conformità in modo organizzato, gestire i documenti e aprire le Dichiarazioni in PDF.", tech:"Web app locale · PDF · installer pubblico", link:"https://github.com/debarilorenzogabriel/DiCoAuto-Releases", linkLabel:"Repository su GitHub" },
+  { id:"bible-notes", category:"App Android", name:"Bible Notes", text:"App Android nativa gratuita per appunti di studio biblico, con etichette e riferimenti cliccabili verso JW Library/jw.org.", tech:"Kotlin · Jetpack Compose · Android", link:"https://github.com/debarilorenzogabriel/-bible-notes", linkLabel:"Repository su GitHub" },
+  { id:"informatic-point", category:"Sito web", name:"Informatic Point", text:"Questo stesso sito: vetrina React veloce e mobile-first, demo interattive, prezzi indicativi e contatti WhatsApp/e-mail.", tech:"React · Vite · Tailwind CSS", link:"https://github.com/debarilorenzogabriel/informatic-point", linkLabel:"Codice su GitHub" },
+  { id:"tracker", category:"Excel e template", name:"Tracker e template digitali", text:"Tracker con formule e dashboard per budget, fatture, inventario e attività, in Excel, Google Sheets e LibreOffice.", tech:"Excel · Google Sheets · LibreOffice", link:"/contatti?servizio=Tracker%20Excel%20%2F%20Sheets&prezzo=da%20%E2%82%AC90", linkLabel:"Richiedi un tracker simile" },
+];
+
 export const WHY_POINTS = [
   {
     title: "Radicato a Molfetta",
@@ -281,7 +300,7 @@ export const PRIVACY_SECTIONS = [
     id: "titolare",
     title: "1. Titolare del trattamento",
     body: [
-      "Il titolare del trattamento dei dati personali è Informatic Point — Lorenzo Gabriel del Bari, con sede a Molfetta (BA), contattabile all'indirizzo e-mail e ai recapiti indicati nella sezione «Contatti» del presente sito.",
+      "Il titolare del trattamento dei dati personali è Informatic Point — Lorenzo Gabriel de Bari, con sede a Molfetta (BA), contattabile all'indirizzo e-mail e ai recapiti indicati nella sezione «Contatti» del presente sito.",
     ],
   },
   {
@@ -325,7 +344,7 @@ export const PRIVACY_SECTIONS = [
     id: "aggiornamenti",
     title: "7. Aggiornamenti della policy",
     body: [
-      "La presente informativa può essere modificata in qualsiasi momento. Le modifiche verranno pubblicate su questa pagina con indicazione della data di aggiornamento. Ultimo aggiornamento: 30/09/2026.",
+      "La presente informativa può essere modificata in qualsiasi momento. Le modifiche verranno pubblicate su questa pagina con indicazione della data di aggiornamento. Ultimo aggiornamento: 15/12/2026.",
     ],
   },
 ];

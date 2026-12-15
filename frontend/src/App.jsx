@@ -1,16 +1,16 @@
-﻿import { useEffect } from "react";
+import { useEffect } from "react";
 import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
-import { Component, Suspense } from "react";
+import { Component, Suspense, lazy } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { useLenis } from "@/hooks/useLenis";
-import HomePage from "@/pages/HomePage";
-import ServiziPage from "@/pages/ServiziPage";
-import PortfolioPage from "@/pages/PortfolioPage";
-import ChiSonoPage from "@/pages/ChiSonoPage";
-import ContattiPage from "@/pages/ContattiPage";
-import PrivacyPolicyPage from "@/pages/PrivacyPolicyPage";
+const HomePage = lazy(() => import("@/pages/HomePage"));
+const ServiziPage = lazy(() => import("@/pages/ServiziPage"));
+const PortfolioPage = lazy(() => import("@/pages/PortfolioPage"));
+const ChiSonoPage = lazy(() => import("@/pages/ChiSonoPage"));
+const ContattiPage = lazy(() => import("@/pages/ContattiPage"));
+const PrivacyPolicyPage = lazy(() => import("@/pages/PrivacyPolicyPage"));
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -54,7 +54,7 @@ const App = () => {
         </a>
         <Header />
         <main id="contenuto" className="min-h-screen">
-          <Suspense fallback={null}>
+          <Suspense fallback={<p className="px-5 py-32 text-center text-sm text-slate-500" role="status">Caricamento…</p>}>
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/servizi" element={<ServiziPage />} />

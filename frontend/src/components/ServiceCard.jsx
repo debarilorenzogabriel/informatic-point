@@ -38,7 +38,7 @@ export const ServiceCard = ({ service, detailed = false, index = 0 }) => {
 
         <div className="mt-auto pt-5">
           <Link
-            to="/contatti"
+            to={`/contatti?servizio=${encodeURIComponent(service.title)}`}
             data-testid={`service-cta-${service.id}`}
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-dark transition-colors hover:text-iris"
           >

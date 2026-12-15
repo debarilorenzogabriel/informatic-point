@@ -74,18 +74,18 @@ export const ChiSonoPage = () => {
                 aria-hidden="true"
               />
               <img
-                src={IMAGES.workspace}
-                alt="Postazione di lavoro di Informatic Point"
-                loading="lazy"
-                width="1200"
-                height="800"
+                src={`${import.meta.env.BASE_URL}lorenzo-de-bari.jpg`}
+                alt="Lorenzo Gabriel de Bari, fondatore di Informatic Point"
+                loading="lazy" decoding="async"
+                width="640"
+                height="640"
                 className="relative aspect-[4/3] w-full rounded-[1.75rem] object-cover"
               />
               <div className="absolute -bottom-6 left-6 flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xl shadow-ink/10">
                 <LogoMark className="h-11 w-11" />
                 <div>
                   <p className="font-display text-sm font-bold text-ink">
-                    Informatic Point
+                    Lorenzo Gabriel de Bari
                   </p>
                   <p className="flex items-center gap-1 text-xs text-slate-500">
                     <MapPin className="h-3 w-3 text-brand" />
@@ -145,7 +145,7 @@ export const ChiSonoPage = () => {
                 Molfetta &amp; Puglia
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                Opero a Molfetta e in tutta la provincia di Bari, con possibilità
+                Opero a Molfetta, Bisceglie, Giovinazzo, Terlizzi, Ruvo di Puglia, Bitonto e Bari, con possibilità
                 di interventi a domicilio e in azienda. Per i lavori digitali —
                 siti, grafica, gestionali e CAD — collaboro con clienti anche a
                 distanza, in tutta Italia.

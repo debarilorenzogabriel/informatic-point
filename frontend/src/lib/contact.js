@@ -20,6 +20,7 @@ export const buildFormMessage = (form) =>
     `E-mail: ${form.email}`,
     form.phone ? `Telefono: ${form.phone}` : null,
     `Servizio: ${form.service}`,
+    form.price ? `Prezzo indicativo visto sul sito: ${form.price}` : null,
     "",
     `Messaggio: ${form.message}`,
   ]

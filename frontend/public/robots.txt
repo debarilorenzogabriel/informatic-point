@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://debarilorenzogabriel.github.io/informatic-point/sitemap.xml

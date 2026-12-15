@@ -3,13 +3,15 @@ import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, MessageCircle, ShieldCheck, Sparkles } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
-import { SERVICES, WHY_POINTS, IMAGES } from "@/data/site";
+import { SERVICES, WHY_POINTS, IMAGES, LOCAL_AREAS } from "@/data/site";
 import { WA_DEFAULT } from "@/lib/contact";
 import Marquee from "@/components/Marquee";
 import ServiceCard from "@/components/ServiceCard";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
 import CTABanner from "@/components/CTABanner";
+import FeaturedProducts from "@/components/FeaturedProducts";
+import PricingSection from "@/components/PricingSection";
 
 const heroLines = ["La tecnologia che ", "fa crescere ", "la tua attività."];
 
@@ -140,7 +142,7 @@ const Why = () => (
           <img
             src={IMAGES.molfetta}
             alt="Vista del lungomare di Molfetta, Puglia"
-            loading="lazy"
+            loading="lazy" decoding="async"
             width="1200"
             height="800"
             className="relative aspect-[4/3] w-full rounded-[1.75rem] object-cover"
@@ -158,7 +160,7 @@ const Demo = () => {
   const [pages, setPages] = useState(5);
   const [rows, setRows] = useState([{n:"Vendite",v:1200},{n:"Spese",v:450},{n:"Nuovi contatti",v:38}]);
   const total = useMemo(()=>rows.reduce((a,r)=>a+Number(r.v||0),0),[rows]);
-  const estimate = 250 + pages*60;
+  const estimate = 230 + pages*60;
   return (
     <section id="demo" className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
       <SectionHeading align="center" eyebrow="Demo reali" title="Prova subito, senza registrarti" subtitle="Strumenti interattivi veri: cambia i valori e guarda il risultato in tempo reale." />
@@ -193,7 +195,7 @@ const HomePage = () => {
   useSEO({
     title: "Informatic Point | Servizi Informatici e Digitali a Molfetta",
     description:
-      "Siti web, assistenza informatica, social media, grafica, CAD e gestionali personalizzati a Molfetta, Puglia. Richiedi un preventivo gratuito su misura.",
+      "Siti web da €290, assistenza informatica, app Android, tracker Excel e automazioni a Molfetta, Bisceglie, Giovinazzo, Terlizzi, Ruvo, Bitonto e Bari. Preventivo gratuito.",
   });
 
   return (
@@ -228,6 +230,17 @@ const HomePage = () => {
 
       <Why />
       <Demo />
+      <FeaturedProducts />
+      <PricingSection />
+      <section className="border-y border-slate-200 bg-white">
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
+          <SectionHeading eyebrow="Dove lavoro" title="Servizi informatici a Molfetta e dintorni"
+            subtitle="Interventi e consulenze a Molfetta, Bisceglie, Giovinazzo, Terlizzi, Ruvo di Puglia, Bitonto e Bari. Siti web, app, tracker e automazioni anche a distanza, in tutta Italia." />
+          <ul className="mt-8 flex flex-wrap gap-2.5" aria-label="Zone servite">
+            {LOCAL_AREAS.map((city) => <li key={city} className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-700">{city}</li>)}
+          </ul>
+        </div>
+      </section>
       <CTABanner />
     </>
   );

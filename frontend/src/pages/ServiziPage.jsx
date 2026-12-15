@@ -5,6 +5,7 @@ import Reveal from "@/components/Reveal";
 import ServiceCard from "@/components/ServiceCard";
 import CTABanner from "@/components/CTABanner";
 import DemoSection from "@/components/DemoSection";
+import PricingSection from "@/components/PricingSection";
 
 export const ServiziPage = () => {
   useSEO({
@@ -23,7 +24,7 @@ export const ServiziPage = () => {
         <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-12 sm:px-8 sm:pt-16">
           <SectionHeading
             eyebrow="I miei servizi"
-            title="Dodici aree di competenza, un unico interlocutore"
+            title="Tante aree di competenza, un unico interlocutore"
             subtitle="Ogni progetto è diverso: trovo la soluzione giusta per il tuo obiettivo e il tuo budget, senza pacchetti preconfezionati."
           />
         </div>
@@ -62,6 +63,7 @@ export const ServiziPage = () => {
         </div>
       </section>
 
+      <PricingSection />
       <DemoSection />
       <CTABanner />
     </>

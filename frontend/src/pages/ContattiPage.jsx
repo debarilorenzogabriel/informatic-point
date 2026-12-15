@@ -1,21 +1,15 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Phone, Mail, MessageCircle, MapPin, Clock3, Send } from "lucide-react";
 import { toast, Toaster } from "sonner";
 import { useSEO } from "@/hooks/useSEO";
-import { BUSINESS, SERVICES } from "@/data/site";
+import { BUSINESS, PRICING, SERVICES } from "@/data/site";
 import { WA_DEFAULT, telLink, waLink, formMailto } from "@/lib/contact";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
 import CTABanner from "@/components/CTABanner";
 
-const initialValues = {
-  name: "",
-  email: "",
-  phone: "",
-  service: SERVICES[0].title,
-  message: "",
-  consent: false,
-};
+const SERVICE_OPTIONS = [...new Set([...PRICING.map((x) => x.name), ...SERVICES.map((x) => x.title), "Altro"])];
 
 const validate = (form) => {
   const errors = {};
@@ -43,7 +37,22 @@ export const ContattiPage = () => {
       "Contatta Informatic Point per un preventivo gratuito: siti web, assistenza informatica, grafica, CAD e gestionali. Telefono, WhatsApp ed e-mail — Molfetta (BA).",
   });
 
-  const [form, setForm] = useState(initialValues);
+  const location = useLocation();
+  const query = useMemo(() => {
+    const fromRouter = new URLSearchParams(location.search);
+    if ([...fromRouter.keys()].length) return fromRouter;
+    const hashQuery = window.location.hash.split("?")[1] || "";
+    return new URLSearchParams(hashQuery);
+  }, [location.search]);
+  const requestedService = query.get("servizio") || "";
+  const requestedPrice = query.get("prezzo") || "";
+  const [form, setForm] = useState(() => ({
+    name: "", email: "", phone: "",
+    service: SERVICE_OPTIONS.includes(requestedService) ? requestedService : SERVICES[0].title,
+    price: requestedPrice,
+    message: requestedService ? `Ciao, sono interessato a: ${requestedService}${requestedPrice ? ` (${requestedPrice})` : ""}. ` : "",
+    consent: false,
+  }));
   const [errors, setErrors] = useState({});
 
   const set = (key) => (e) => {
@@ -76,6 +85,7 @@ export const ContattiPage = () => {
       `E-mail: ${f.email}`,
       f.phone ? `Telefono: ${f.phone}` : null,
       `Servizio: ${f.service}`,
+      f.price ? `Prezzo indicativo visto sul sito: ${f.price}` : null,
       "",
       `Messaggio: ${f.message}`,
     ]
@@ -193,16 +203,18 @@ export const ContattiPage = () => {
                     onChange={set("service")}
                     className={`${inputClass(null)} appearance-none`}
                   >
-                    {SERVICES.map((s) => (
-                      <option key={s.id} value={s.title}>
-                        {s.title}
-                      </option>
+                    {SERVICE_OPTIONS.map((name) => (
+                      <option key={name} value={name}>{name === "Altro" ? "Altro / non lo so ancora" : name}</option>
                     ))}
-                    <option value="Altro">Altro / non lo so ancora</option>
                   </select>
                 </div>
               </div>
 
+              {form.price && (
+                <p className="mt-5 rounded-xl bg-brand/10 px-4 py-3 text-sm text-brand-dark" role="status">
+                  Prezzo indicativo selezionato: <b>{form.price}</b>. Il preventivo finale è gratuito e senza impegno.
+                </p>
+              )}
               <div className="mt-5">
                 <label htmlFor="message" className="mb-1.5 block text-sm font-semibold text-ink">
                   Messaggio *
@@ -234,9 +246,9 @@ export const ContattiPage = () => {
                 />
                 <label htmlFor="consent" className="text-xs leading-relaxed text-slate-500">
                   Ho letto e accetto l'{" "}
-                  <a href="/privacy-policy" className="font-semibold text-brand-dark underline">
+                  <Link to="/privacy-policy" className="font-semibold text-brand-dark underline">
                     informativa sulla privacy
-                  </a>{" "}
+                  </Link>{" "}
                   e acconsento al trattamento dei miei dati per essere ricontattato.
                 </label>
               </div>

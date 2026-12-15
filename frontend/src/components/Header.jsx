@@ -31,7 +31,7 @@ export const Header = () => {
         <Link
           to="/"
           data-testid="nav-logo"
-          aria-label="Informatic Point — Home"
+          aria-label="Informatic Point â€” Home"
           className="shrink-0"
         >
           <Logo />
@@ -82,6 +82,7 @@ export const Header = () => {
             onClick={() => setOpen(!open)}
             data-testid="nav-mobile-toggle"
             aria-expanded={open}
+            aria-controls="menu-mobile"
             aria-label={open ? "Chiudi menu" : "Apri menu"}
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 text-ink transition-colors hover:border-brand hover:text-brand-dark lg:hidden"
           >
@@ -97,6 +98,7 @@ export const Header = () => {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            id="menu-mobile"
             aria-label="Menu mobile"
             className="overflow-hidden border-b border-slate-200 bg-paper/95 backdrop-blur-xl lg:hidden"
           >

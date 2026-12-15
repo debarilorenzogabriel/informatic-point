@@ -10,7 +10,7 @@ export const Footer = () => {
   return (
     <footer
       data-testid="footer-container"
-      className="border-t-2 border-brand/60 bg-ink text-slate-300"
+      className="border-t-2 border-brand/60 bg-ink pb-20 text-slate-300 sm:pb-0"
     >
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
