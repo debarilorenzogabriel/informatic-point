@@ -7,6 +7,7 @@ import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
 import CTABanner from "@/components/CTABanner";
 import FeaturedProducts from "@/components/FeaturedProducts";
+import RestaurantPreview from "@/components/RestaurantPreview";
 
 export const PortfolioPage = () => {
   useSEO({
@@ -23,6 +24,7 @@ export const PortfolioPage = () => {
       </section>
 
       <FeaturedProducts />
+      <RestaurantPreview />
 
       <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8 lg:pb-28">
         <SectionHeading eyebrow="Tutti i progetti" title="Cosa ho già costruito" />

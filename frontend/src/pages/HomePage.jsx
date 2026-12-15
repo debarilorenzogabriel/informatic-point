@@ -11,6 +11,7 @@ import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
 import CTABanner from "@/components/CTABanner";
 import FeaturedProducts from "@/components/FeaturedProducts";
+import RestaurantPreview from "@/components/RestaurantPreview";
 import PricingSection from "@/components/PricingSection";
 
 const heroLines = ["La tecnologia che ", "fa crescere ", "la tua attività."];
@@ -231,6 +232,7 @@ const HomePage = () => {
       <Why />
       <Demo />
       <FeaturedProducts />
+      <RestaurantPreview />
       <PricingSection />
       <section className="border-y border-slate-200 bg-white">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">

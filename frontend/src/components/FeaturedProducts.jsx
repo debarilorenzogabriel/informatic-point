@@ -7,62 +7,91 @@ import Reveal from "./Reveal";
 /* Demo interattive chiaramente simulate: nessun dato reale, nessuno screenshot. */
 const inputCls = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-brand/60";
 
+
 const DiCoAutoDemo = () => {
-  const [form, setForm] = useState({ cliente: "Ditta esempio", impianto: "Impianto elettrico", luogo: "Molfetta (BA)" });
-  const [done, setDone] = useState(false);
-  const set = (k) => (e) => { setForm({ ...form, [k]: e.target.value }); setDone(false); };
+  const [tab,setTab]=useState("impianti");
+  const [form,setForm]=useState({numero:"IM1335/26",nome:"Impianto Elettrico e Rilevazione Incendi",cliente:"Nome azienda o cliente",comune:"Fasano (BR)"});
+  const [done,setDone]=useState(false);
+  const set=k=>e=>{setForm({...form,[k]:e.target.value});setDone(false)};
+  const tabs=[["impianti","DiCo Impianti"],["qe","DiCo Q.E."],["archivio","Archivio"],["file","File Generati"]];
   return (
-    <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4" aria-label="Demo interattiva DiCoAuto">
-      <div className="flex items-center justify-between rounded-xl bg-ink px-4 py-3 text-paper">
-        <span className="flex items-center gap-2 text-sm font-bold"><FileCheck2 className="h-4 w-4" /> DiCoAuto — demo</span>
-        <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold">Simulazione</span>
+    <div className="overflow-hidden rounded-2xl border border-[#dfe6ec] bg-[#f8fafb] font-sans" aria-label="Preview interattiva DiCoAuto">
+      <div className="flex items-center justify-between bg-[#17212a] px-4 py-3 text-white">
+        <span className="text-sm font-extrabold tracking-tight">DiCoAuto</span>
+        <span className="rounded-full bg-[#0f766e] px-2.5 py-1 text-[11px] font-bold">Preview demo</span>
       </div>
-      <div className="mt-4 grid gap-3 sm:grid-cols-3">
-        <label className="text-xs font-semibold text-slate-600">Cliente<input aria-label="Cliente demo" className={`${inputCls} mt-1`} value={form.cliente} onChange={set("cliente")} /></label>
-        <label className="text-xs font-semibold text-slate-600">Impianto<input aria-label="Impianto demo" className={`${inputCls} mt-1`} value={form.impianto} onChange={set("impianto")} /></label>
-        <label className="text-xs font-semibold text-slate-600">Luogo<input aria-label="Luogo demo" className={`${inputCls} mt-1`} value={form.luogo} onChange={set("luogo")} /></label>
+      <div className="flex gap-1 overflow-x-auto border-b border-[#dfe6ec] bg-white p-2">
+        {tabs.map(([id,label])=><button key={id} type="button" onClick={()=>setTab(id)} className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold ${tab===id?"bg-[#0f766e] text-white":"text-[#61707d] hover:bg-[#e6f4f2]"}`}>{label}</button>)}
       </div>
-      <button type="button" onClick={() => setDone(true)} className="mt-4 w-full rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-paper transition hover:bg-brand hover:text-ink active:scale-95">Genera anteprima dichiarazione</button>
-      <div aria-live="polite" className="mt-4 rounded-xl border border-dashed border-slate-300 bg-white p-4 text-sm text-slate-700">
-        {done ? (<>
-          <p className="flex items-center gap-2 font-bold text-ink"><FileText className="h-4 w-4 text-brand" /> Dichiarazione di conformità — anteprima simulata</p>
-          <p className="mt-2">Cliente: <b>{form.cliente || "—"}</b> · {form.impianto || "—"} · {form.luogo || "—"}</p>
-          <p className="mt-1 text-xs text-slate-500">Nel prodotto reale da qui si controlla il documento e si apre il PDF. Questa anteprima non crea file e non invia dati.</p>
-        </>) : <p className="text-slate-500">Compila i campi e premi il pulsante per vedere l’anteprima.</p>}
+      <div className="p-4">
+        {tab==="archivio" ? (
+          <div className="rounded-xl border border-[#dfe6ec] bg-white p-3 text-sm">
+            <p className="font-bold text-[#17212a]">Archivio DiCo Impianti</p>
+            <input aria-label="Cerca dichiarazione demo" placeholder="Cerca per numero, impianto, committente, comune…" className={`${inputCls} mt-3`} />
+            <div className="mt-3 flex items-center justify-between rounded-lg bg-[#eef2f5] px-3 py-2 text-xs"><span><b>{form.numero}</b> · {form.nome}</span><span className="font-bold text-[#0f766e]">Excel</span></div>
+          </div>
+        ) : tab==="file" ? (
+          <div className="grid gap-2 text-sm">
+            {["Dichiarazione .docx","Dichiarazione .pdf","Allegato CCIAA (facoltativo)"].map(f=><div key={f} className="flex items-center justify-between rounded-xl border border-[#dfe6ec] bg-white px-3 py-2.5"><span className="flex gap-2"><FileText className="h-4 w-4 text-[#0f766e]"/>{f}</span><span className="text-xs font-bold text-[#61707d]">Anteprima</span></div>)}
+          </div>
+        ) : (
+          <>
+            <p className="text-sm font-extrabold text-[#17212a]">{tab==="qe"?"Modulo DiCo QE (Quadri Elettrici)":"Modulo DiCo Impianti"}</p>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              <label className="text-xs font-semibold text-[#61707d]">{tab==="qe"?"Matricola QE *":"Numero dichiarazione *"}<input aria-label="Numero dichiarazione demo" className={`${inputCls} mt-1 font-mono`} value={form.numero} onChange={set("numero")} /></label>
+              <label className="text-xs font-semibold text-[#61707d]">{tab==="qe"?"Denominazione quadro *":"Nome impianto *"}<input aria-label="Nome impianto demo" className={`${inputCls} mt-1`} value={form.nome} onChange={set("nome")} /></label>
+              <label className="text-xs font-semibold text-[#61707d]">Commissionato da *<input aria-label="Commissionato da demo" className={`${inputCls} mt-1`} value={form.cliente} onChange={set("cliente")} /></label>
+              <label className="text-xs font-semibold text-[#61707d]">Installato nel comune di *<input aria-label="Comune demo" className={`${inputCls} mt-1`} value={form.comune} onChange={set("comune")} /></label>
+            </div>
+            <button type="button" onClick={()=>setDone(true)} className="mt-4 w-full rounded-lg bg-[#0f766e] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#115e59] active:scale-[.98]">Salva in Excel e compila Modello Word + PDF</button>
+            <div aria-live="polite" className="mt-3 rounded-xl border border-dashed border-[#c3ced8] bg-white p-3 text-sm text-[#61707d]">
+              {done?<><p className="flex items-center gap-2 font-bold text-[#17212a]"><FileCheck2 className="h-4 w-4 text-[#0f766e]"/> Anteprima Documento</p><p className="mt-1"><span className="font-mono font-bold">{form.numero}</span> · {form.nome} · {form.comune}</p><p className="mt-1 text-xs">Preview minimale: nessun file creato, nessun dato inviato.</p></>:"Compila la scheda per vedere l’anteprima, come nel flusso reale."}
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
 };
 
 const BibleNotesDemo = () => {
-  const [note, setNote] = useState("Appunto di studio personale");
-  const [tag, setTag] = useState("studio");
-  const [ref, setRef] = useState("Giovanni 3:16");
-  const [saved, setSaved] = useState(false);
+  const [notes,setNotes]=useState([{t:"Studio personale",b:"Appunto con riferimento Giovanni 3:16 da aprire in JW Library.",tag:"studio",pin:true},{t:"Idea da approfondire",b:"Nota salvata solo sul telefono, senza account.",tag:"personale",pin:false}]);
+  const [editing,setEditing]=useState(false);
+  const [title,setTitle]=useState("Nuova nota");
+  const [body,setBody]=useState("Scrivi qui il tuo appunto…");
+  const save=()=>{setNotes([{t:title||"Senza titolo",b:body,tag:"studio",pin:false},...notes]);setEditing(false)};
   return (
-    <div className="mx-auto w-full max-w-[320px] rounded-[1.75rem] border border-slate-200 bg-ink p-2.5" aria-label="Demo interattiva Bible Notes">
-      <div className="rounded-[1.4rem] bg-white p-4">
-        <p className="flex items-center gap-2 text-sm font-bold text-ink"><Smartphone className="h-4 w-4 text-brand" /> Bible Notes — demo</p>
-        <label className="mt-4 block text-xs font-semibold text-slate-600">Nota
-          <textarea aria-label="Nota demo" rows={3} className={`${inputCls} mt-1 resize-none`} value={note} onChange={(e) => { setNote(e.target.value); setSaved(false); }} />
-        </label>
-        <div className="mt-3 grid grid-cols-2 gap-2">
-          <label className="text-xs font-semibold text-slate-600">Etichetta<input aria-label="Etichetta demo" className={`${inputCls} mt-1`} value={tag} onChange={(e) => { setTag(e.target.value); setSaved(false); }} /></label>
-          <label className="text-xs font-semibold text-slate-600">Riferimento<input aria-label="Riferimento demo" className={`${inputCls} mt-1`} value={ref} onChange={(e) => { setRef(e.target.value); setSaved(false); }} /></label>
+    <div className="mx-auto w-full max-w-[330px] rounded-[2rem] border border-slate-200 bg-[#111] p-2.5 shadow-sm" aria-label="Preview interattiva Bible Notes">
+      <div className="overflow-hidden rounded-[1.6rem] bg-white">
+        <div className="px-4 pb-2 pt-4">
+          <p className="flex items-center justify-between text-base font-extrabold text-[#111]">Bible Notes <span className="rounded-full bg-[#E1ECFF] px-2 py-0.5 text-[10px] font-bold text-[#003087]">Preview</span></p>
+          <input aria-label="Cerca note demo" placeholder="Cerca nel testo o nei riferimenti..." className="mt-3 w-full rounded-full border border-[#E1E5E9] bg-[#F3F6FB] px-4 py-2 text-xs outline-none focus:ring-2 focus:ring-[#4A90E2]/50" />
         </div>
-        <button type="button" onClick={() => setSaved(true)} className="mt-4 w-full rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-paper transition hover:bg-brand hover:text-ink active:scale-95">Salva nota (demo)</button>
-        <div aria-live="polite" className="mt-4 rounded-xl bg-slate-50 p-3 text-sm text-slate-700">
-          {saved ? (<>
-            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500"><BookOpen className="h-3.5 w-3.5" /> Nota salvata in demo</p>
-            <p className="mt-2">{note || "—"}</p>
-            <p className="mt-3 flex flex-wrap gap-2">
-              <span className="inline-flex items-center gap-1 rounded-full bg-brand/10 px-2.5 py-1 text-[11px] font-semibold text-brand-dark"><Tags className="h-3 w-3" /> {tag || "senza etichetta"}</span>
-              <span className="rounded-full bg-iris/10 px-2.5 py-1 text-[11px] font-semibold text-iris">{ref || "nessun riferimento"}</span>
-            </p>
-            <p className="mt-2 text-xs text-slate-500">Nell’app reale il riferimento è cliccabile verso JW Library/jw.org. Qui nulla viene salvato.</p>
-          </>) : <p className="text-slate-500">Scrivi nota, etichetta e riferimento, poi salva.</p>}
+        <div className="max-h-[330px] space-y-2.5 overflow-y-auto px-4 pb-3">
+          {editing && (
+            <div className="rounded-2xl border border-[#E1E5E9] p-3">
+              <input aria-label="Titolo nota demo" value={title} onChange={e=>setTitle(e.target.value)} className="w-full text-sm font-bold outline-none" />
+              <textarea aria-label="Testo nota demo" rows={3} value={body} onChange={e=>setBody(e.target.value)} className="mt-2 w-full resize-none text-sm outline-none" />
+              <button type="button" onClick={save} className="mt-2 w-full rounded-full bg-[#4A90E2] py-2 text-sm font-bold text-white">Salva nota</button>
+            </div>
+          )}
+          {notes.map((n,i)=>(
+            <article key={i} className="relative rounded-2xl bg-gradient-to-b from-[#FCF5C9] to-[#F9EEA8] p-3.5 shadow-sm">
+              {n.pin && <span className="absolute right-3 top-3 h-2.5 w-2.5 rounded-full bg-[#C0392B]" aria-label="Nota fissata" />}
+              <h4 className="pr-5 text-sm font-extrabold text-[#111]">{n.t}</h4>
+              <p className="mt-1 text-xs leading-relaxed text-[#555]">{n.b}</p>
+              <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-[#E1ECFF] px-2 py-0.5 text-[10px] font-bold text-[#003087]"><Tags className="h-3 w-3"/>{n.tag}</span>
+            </article>
+          ))}
+        </div>
+        <div className="relative border-t border-[#E1E5E9] px-4 py-2.5">
+          <div className="flex justify-around text-[11px] font-bold text-[#555]">
+            <span className="rounded-full bg-[#2F7ED8]/10 px-3 py-1 text-[#003087]">Note</span><span className="px-3 py-1">Etichette</span><span className="px-3 py-1">Impostazioni</span>
+          </div>
+          <button type="button" onClick={()=>setEditing(!editing)} className="absolute -top-5 right-4 rounded-full bg-[#4A90E2] px-4 py-2 text-xs font-extrabold text-white shadow-lg active:scale-95">+ Nuova nota</button>
         </div>
       </div>
+      <p className="px-2 pb-1 pt-2 text-center text-[11px] text-slate-400">Preview minimale dell’app reale: nulla viene salvato.</p>
     </div>
   );
 };
