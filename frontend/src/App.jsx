@@ -53,8 +53,8 @@ const App = () => {
           Salta al contenuto
         </a>
         <Header />
-        <main id="contenuto" className="min-h-screen">
-          <Suspense fallback={<p className="px-5 py-32 text-center text-sm text-slate-500" role="status">Caricamento…</p>}>
+        <main id="contenuto" className="min-h-screen overflow-x-clip pb-24 sm:pb-0">
+          <Suspense fallback={<p className="px-5 py-32 text-center text-sm text-slate-700" role="status">Caricamento…</p>}>
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/servizi" element={<ServiziPage />} />

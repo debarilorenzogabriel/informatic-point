@@ -37,7 +37,7 @@ const DiCoAutoDemo = () => {
         ) : (
           <>
             <p className="text-sm font-extrabold text-[#17212a]">{tab==="qe"?"Modulo DiCo QE (Quadri Elettrici)":"Modulo DiCo Impianti"}</p>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <div className="mt-3 grid gap-3 min-[420px]:grid-cols-2">
               <label className="text-xs font-semibold text-[#61707d]">{tab==="qe"?"Matricola QE *":"Numero dichiarazione *"}<input aria-label="Numero dichiarazione demo" className={`${inputCls} mt-1 font-mono`} value={form.numero} onChange={set("numero")} /></label>
               <label className="text-xs font-semibold text-[#61707d]">{tab==="qe"?"Denominazione quadro *":"Nome impianto *"}<input aria-label="Nome impianto demo" className={`${inputCls} mt-1`} value={form.nome} onChange={set("nome")} /></label>
               <label className="text-xs font-semibold text-[#61707d]">Commissionato da *<input aria-label="Commissionato da demo" className={`${inputCls} mt-1`} value={form.cliente} onChange={set("cliente")} /></label>
@@ -61,7 +61,7 @@ const BibleNotesDemo = () => {
   const [body,setBody]=useState("Scrivi qui il tuo appunto…");
   const save=()=>{setNotes([{t:title||"Senza titolo",b:body,tag:"studio",pin:false},...notes]);setEditing(false)};
   return (
-    <div className="mx-auto w-full max-w-[330px] rounded-[2rem] border border-slate-200 bg-[#111] p-2.5 shadow-sm" aria-label="Preview interattiva Bible Notes">
+    <div className="mx-auto w-full w-full max-w-[330px] rounded-[2rem] border border-ink-600 bg-ink p-2.5 shadow-premium" aria-label="Preview interattiva Bible Notes">
       <div className="overflow-hidden rounded-[1.6rem] bg-white">
         <div className="px-4 pb-2 pt-4">
           <p className="flex items-center justify-between text-base font-extrabold text-[#111]">Bible Notes <span className="rounded-full bg-[#E1ECFF] px-2 py-0.5 text-[10px] font-bold text-[#003087]">Preview</span></p>
@@ -91,28 +91,28 @@ const BibleNotesDemo = () => {
           <button type="button" onClick={()=>setEditing(!editing)} className="absolute -top-5 right-4 rounded-full bg-[#4A90E2] px-4 py-2 text-xs font-extrabold text-white shadow-lg active:scale-95">+ Nuova nota</button>
         </div>
       </div>
-      <p className="px-2 pb-1 pt-2 text-center text-[11px] text-slate-400">Preview minimale dell’app reale: nulla viene salvato.</p>
+      <p className="px-2 pb-1 pt-2 text-center text-[11px] text-slate-600">Preview minimale dell’app reale: nulla viene salvato.</p>
     </div>
   );
 };
 
 const FeaturedProducts = () => (
-  <section id="prodotti-di-punta" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 lg:py-24">
+  <section id="prodotti-di-punta" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:py-20 sm:px-8 lg:py-24">
     <SectionHeading eyebrow="Prodotti di punta" title="DiCoAuto e Bible Notes, da provare subito"
       subtitle="Demo interattive simulate, non screenshot: compila i campi e vedi il flusso. I repository reali sono su GitHub." />
-    <div className="mt-12 grid gap-6 lg:grid-cols-2">
+    <div className="mt-10 grid gap-5 sm:gap-6 lg:grid-cols-2">
       {FEATURED_PRODUCTS.map((product, i) => (
         <Reveal key={product.id} delay={i * 0.1} className="h-full">
-          <article className="flex h-full flex-col rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm transition hover:border-brand/50 hover:shadow-lg hover:shadow-brand/10 sm:p-8">
-            <span className="inline-flex w-fit rounded-full bg-brand/10 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-brand-dark">{product.badge}</span>
+          <article className="flex h-full flex-col min-w-0 overflow-hidden rounded-[1.6rem] border border-slate-200 bg-white p-5 shadow-[0_20px_50px_-34px_rgba(7,20,38,.45)] transition hover:border-brand/50 hover:shadow-premium sm:p-7">
+            <span className="inline-flex w-fit rounded-full bg-brand/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-brand-dark">{product.badge}</span>
             <h3 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-ink">{product.name}</h3>
             <p className="mt-1 font-semibold text-brand-dark">{product.tagline}</p>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">{product.description}</p>
-            <div className="mt-6">{product.id === "dicoauto" ? <DiCoAutoDemo /> : <BibleNotesDemo />}</div>
+            <div className="device-frame mt-6 min-w-0"><div className="mb-2 flex items-center gap-1.5 px-2 pt-1" aria-hidden="true"><span className="h-2 w-2 rounded-full bg-[#FFB454]"/><span className="h-2 w-2 rounded-full bg-brand-cyan"/><span className="h-2 w-2 rounded-full bg-iris"/></div>{product.id === "dicoauto" ? <DiCoAutoDemo /> : <BibleNotesDemo />}</div>
             <ul className="mt-6 flex-1 space-y-2 text-sm text-slate-700">
               {product.features.map((f) => <li key={f} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" />{f}</li>)}
             </ul>
-            <a href={product.link} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-bold text-paper transition hover:bg-brand hover:text-ink active:scale-95">
+            <a href={product.link} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center justify-center gap-2 bg-brand-gradient rounded-full px-6 py-3 text-sm font-bold text-white shadow-glow transition hover:brightness-110 active:scale-95">
               {product.linkLabel}<ArrowUpRight className="h-4 w-4" />
             </a>
           </article>

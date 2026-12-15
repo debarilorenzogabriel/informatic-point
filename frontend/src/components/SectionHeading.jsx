@@ -13,9 +13,9 @@ export const SectionHeading = ({
   >
     {eyebrow && (
       <p
-        className={`mb-3 flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.22em] ${
+        className={`mb-3 flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] ${
           align === "center" ? "justify-center" : ""
-        } ${light ? "text-brand" : "text-brand-dark"}`}
+        } ${light ? "text-brand-cyan" : "text-brand-dark"}`}
       >
         <span className="inline-block h-px w-8 bg-current" aria-hidden="true" />
         {eyebrow}
@@ -31,7 +31,7 @@ export const SectionHeading = ({
     {subtitle && (
       <p
         className={`mt-4 text-base leading-relaxed sm:text-lg ${
-          light ? "text-slate-300" : "text-slate-600"
+          light ? "text-slate-200" : "text-slate-600"
         }`}
       >
         {subtitle}

@@ -20,27 +20,27 @@ const lineVariants = {
   hidden: { y: "115%" },
   visible: (i) => ({
     y: "0%",
-    transition: { duration: 0.85, delay: 0.15 + i * 0.12, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.5, delay: 0.04 + i * 0.06, ease: [0.22, 1, 0.36, 1] },
   }),
 };
 
 const Hero = () => (
-  <section className="relative overflow-hidden bg-paper pt-[72px]">
+  <section className="bg-grid relative overflow-hidden bg-paper pt-[72px]"><div className="pointer-events-none absolute -right-28 -top-28 h-80 w-80 rounded-full bg-brand-cyan/20 blur-[100px]" aria-hidden="true"/><div className="pointer-events-none absolute -left-32 top-64 h-72 w-72 rounded-full bg-iris/15 blur-[110px]" aria-hidden="true"/><div className="pointer-events-none absolute right-[18%] top-28 h-3 w-3 rounded-full bg-[#FFB454]" aria-hidden="true"/>
   
-<div className="relative z-10 mx-auto flex min-h-[620px] max-w-7xl items-center px-5 pb-16 pt-10 sm:px-8 sm:pt-14 lg:min-h-[calc(100vh-72px)] lg:pb-24 lg:pt-20">
+<div className="relative z-10 mx-auto flex max-w-7xl items-center px-4 pb-14 pt-10 sm:min-h-[620px] sm:px-8 sm:pt-14 lg:min-h-[calc(100vh-72px)] lg:pb-24 lg:pt-20">
       <div className="max-w-2xl">
 	  <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand/30 bg-white/70 px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-dark backdrop-blur"
+            transition={{ duration: 0.35 }}
+            className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand/25 bg-white/80 px-3.5 shadow-sm py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-dark backdrop-blur"
           >
             <Sparkles className="h-3.5 w-3.5" />
             Informatic Point· Molfetta (BA)
           </motion.p>
 
           <h1
-            className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-6xl"
+            className="font-display text-[2.35rem] font-extrabold leading-[1.04] tracking-tight text-ink sm:text-5xl lg:text-6xl"
             data-testid="hero-title"
           >
             {heroLines.map((line, i) => (
@@ -61,24 +61,24 @@ const Hero = () => (
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.55 }}
+            transition={{ duration: 0.4, delay: 0.22 }}
             className="mt-6 max-w-xl text-base leading-relaxed text-slate-700 sm:text-lg"
           >
             Siti web, assistenza informatica, grafica, CAD e software su misura
             per privati, professionisti e piccole imprese. Un unico punto di
-            riferimento digitale” semplice, solido e affidabile.
+            riferimento digitale: semplice, solido e affidabile.
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.7 }}
+            transition={{ duration: 0.4, delay: 0.3 }}
             className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center"
           >
             <Link
               to="/contatti"
               data-testid="hero-cta-quote"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-3.5 text-sm font-bold text-paper shadow-lg shadow-ink/20 transition-all duration-300 hover:bg-brand hover:text-ink active:scale-95"
+              className="group inline-flex items-center justify-center gap-2 bg-brand-gradient rounded-full px-7 py-3.5 text-sm font-bold text-white shadow-glow transition-all duration-300 hover:brightness-110 active:scale-95"
             >
               Richiedi un preventivo
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -98,11 +98,11 @@ const Hero = () => (
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.95 }}
+            transition={{ duration: 0.4, delay: 0.42 }}
             className="mt-6 flex items-center gap-2 text-sm text-slate-600"
           >
             <ShieldCheck className="h-4 w-4 text-brand" />
-            Preventivo gratuito e senza impegno· Risposta rapida garantita
+            Preventivo gratuito e senza impegno · Risposta rapida
           </motion.p>
         </div>
       </div>
@@ -112,7 +112,7 @@ const Hero = () => (
 const Why = () => (
   <section className="relative overflow-hidden bg-ink">
     <div className="bg-grid-dark absolute inset-0" aria-hidden="true" />
-    <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:py-28">
+    <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:gap-14 sm:py-20 sm:px-8 lg:grid-cols-2 lg:py-28">
       <div>
         <SectionHeading
           light
@@ -127,7 +127,7 @@ const Why = () => (
                 <h3 className="font-display text-base font-bold text-paper">
                   {p.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-400">{p.text}</p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-300">{p.text}</p>
               </div>
             </Reveal>
           ))}
@@ -137,7 +137,7 @@ const Why = () => (
       <Reveal delay={0.15}>
         <div className="relative">
           <div
-            className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-brand/40 to-iris/40 opacity-70 blur-2xl"
+            className="absolute inset-3 sm:-inset-3 rounded-[2rem] bg-gradient-to-br from-brand/40 to-iris/40 opacity-70 blur-2xl"
             aria-hidden="true"
           />
           <img
@@ -148,7 +148,7 @@ const Why = () => (
             height="800"
             className="relative aspect-[4/3] w-full rounded-[1.75rem] object-cover"
           />
-          <div className="absolute bottom-5 left-5 rounded-full border border-white/20 bg-ink/80 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-paper backdrop-blur">
+          <div className="absolute bottom-5 left-5 rounded-full border border-white/20 bg-ink/80 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.12em] text-paper backdrop-blur">
             Molfetta· Puglia
           </div>
         </div>
@@ -163,23 +163,23 @@ const Demo = () => {
   const total = useMemo(()=>rows.reduce((a,r)=>a+Number(r.v||0),0),[rows]);
   const estimate = 230 + pages*60;
   return (
-    <section id="demo" className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
+    <section id="demo" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:py-20 sm:px-8">
       <SectionHeading align="center" eyebrow="Demo reali" title="Prova subito, senza registrarti" subtitle="Strumenti interattivi veri: cambia i valori e guarda il risultato in tempo reale." />
-      <div className="mt-12 grid gap-6 lg:grid-cols-3">
-        <div className="rounded-3xl border bg-white p-7 shadow-sm">
+      <div className="mt-10 grid gap-4 sm:gap-6 lg:grid-cols-3">
+        <div className="rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-[0_18px_45px_-32px_rgba(7,20,38,.4)] sm:p-7">
           <h3 className="font-display text-xl font-bold">Calcolatore sito web</h3>
           <p className="mt-2 text-sm text-slate-600">Pagine: <b>{pages}</b></p>
           <input type="range" min="1" max="15" value={pages} onChange={e=>setPages(+e.target.value)} className="mt-4 w-full" />
           <p className="mt-5 text-3xl font-extrabold">da €{estimate}</p>
-          <p className="text-xs text-slate-500">Stima orientativa, preventivo finale gratuito.</p>
+          <p className="text-xs text-slate-600">Stima orientativa, preventivo finale gratuito.</p>
         </div>
-        <div className="rounded-3xl border bg-white p-7 shadow-sm">
+        <div className="rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-[0_18px_45px_-32px_rgba(7,20,38,.4)] sm:p-7">
           <h3 className="font-display text-xl font-bold">Tracker live</h3>
           {rows.map((r,i)=>(<label key={r.n} className="mt-4 flex items-center justify-between gap-3 text-sm">{r.n}<input type="number" value={r.v} onChange={e=>setRows(rows.map((x,j)=>j===i?{...x,v:e.target.value}:x))} className="w-28 rounded-lg border px-3 py-2" /></label>))}
           <p className="mt-5 text-2xl font-extrabold">Totale: {total}</p>
-          <p className="text-xs text-slate-500">Come un tracker Excel/Sheets: inserisci, calcola, visualizza.</p>
+          <p className="text-xs text-slate-600">Come un tracker Excel/Sheets: inserisci, calcola, visualizza.</p>
         </div>
-        <div className="rounded-3xl bg-ink p-7 text-paper shadow-sm">
+        <div className="rounded-[1.5rem] bg-ink-800 p-5 text-paper shadow-premium sm:p-7">
           <h3 className="font-display text-xl font-bold">Prodotti reali</h3>
           <p className="mt-3 text-sm text-slate-300"><b>DiCoAuto</b> e <b>Bible Notes</b>: software e app Android sviluppati e mantenuti da Lorenzo.</p>
           <div className="mt-6 flex flex-col gap-3">
@@ -203,7 +203,7 @@ const HomePage = () => {
     <>
       <Hero />
       <Marquee />
-      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-20 lg:py-24">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
             eyebrow="Servizi"
@@ -222,7 +222,7 @@ const HomePage = () => {
           </Reveal>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s, i) => (
             <ServiceCard key={s.id} service={s} index={i} />
           ))}
@@ -235,7 +235,7 @@ const HomePage = () => {
       <RestaurantPreview />
       <PricingSection />
       <section className="border-y border-slate-200 bg-white">
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:py-16 sm:px-8">
           <SectionHeading eyebrow="Dove lavoro" title="Servizi informatici a Molfetta e dintorni"
             subtitle="Interventi e consulenze a Molfetta, Bisceglie, Giovinazzo, Terlizzi, Ruvo di Puglia, Bitonto e Bari. Siti web, app, tracker e automazioni anche a distanza, in tutta Italia." />
           <ul className="mt-8 flex flex-wrap gap-2.5" aria-label="Zone servite">

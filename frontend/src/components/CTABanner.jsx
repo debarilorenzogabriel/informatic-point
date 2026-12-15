@@ -16,15 +16,15 @@ export const CTABanner = () => (
       aria-hidden="true"
     />
 
-    <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
+    <div className="relative mx-auto max-w-7xl px-4 py-16 sm:py-20 sm:px-8 sm:py-24">
       <Reveal className="max-w-3xl">
-        <p className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-brand">
+        <p className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-brand-cyan">
           Parliamone
         </p>
         <h2 className="font-display text-3xl font-bold leading-tight tracking-tight text-paper sm:text-4xl lg:text-5xl">
           Pronto a portare la tua attività al livello successivo?
         </h2>
-        <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+        <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
           Raccontami il tuo progetto: riceverai un preventivo gratuito, chiaro e
           senza impegno.
         </p>
@@ -33,7 +33,7 @@ export const CTABanner = () => (
           <Link
             to="/contatti"
             data-testid="cta-banner-quote-button"
-            className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 text-sm font-bold text-ink transition-all duration-300 hover:bg-brand-light active:scale-95"
+            className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-gradient px-7 py-3.5 text-sm font-bold text-white shadow-glow transition-all duration-300 hover:brightness-110 active:scale-95"
           >
             Richiedi un preventivo
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -43,7 +43,7 @@ export const CTABanner = () => (
             target="_blank"
             rel="noopener noreferrer"
             data-testid="cta-banner-whatsapp-button"
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-500/60 px-7 py-3.5 text-sm font-semibold text-paper transition-all duration-300 hover:border-brand hover:text-brand active:scale-95"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-500/60 px-7 py-3.5 text-sm font-semibold text-paper transition-all duration-300 hover:border-brand-cyan hover:text-brand-cyan active:scale-95"
           >
             <MessageCircle className="h-4 w-4" />
             Scrivimi su WhatsApp

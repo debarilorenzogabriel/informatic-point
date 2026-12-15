@@ -14,10 +14,10 @@ const Marquee = () => {
         {[...items, ...items].map((item, index) => (
           <span
             key={`${item}-${index}`}
-            className="font-display text-sm font-bold uppercase tracking-[0.18em] text-slate-500"
+            className="font-display text-sm font-bold uppercase tracking-[0.12em] text-slate-700"
           >
             {item}
-            <span className="ml-8 text-brand" aria-hidden="true">
+            <span className="ml-8 text-[#FFB454]" aria-hidden="true">
               ✦
             </span>
           </span>

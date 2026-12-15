@@ -21,18 +21,14 @@ export const Header = () => {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
-        scrolled
-          ? "border-b border-slate-200/80 bg-paper/85 shadow-sm backdrop-blur-xl"
-          : "bg-transparent"
-      }`}
+      className={`glass fixed inset-x-0 top-0 z-40 border-b border-white/70 transition-shadow duration-300 ${scrolled ? "shadow-[0_12px_35px_-24px_rgba(7,20,38,.45)]" : ""}`}
     >
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8">
+      <div className="mx-auto flex h-[72px] w-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-8">
         <Link
           to="/"
           data-testid="nav-logo"
           aria-label="Informatic Point — Home"
-          className="shrink-0"
+          className="min-w-0 shrink"
         >
           <Logo />
         </Link>
@@ -71,7 +67,7 @@ export const Header = () => {
           <Link
             to="/contatti"
             data-testid="nav-cta-quote"
-            className="group hidden items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-paper transition-all duration-300 hover:bg-brand hover:text-ink active:scale-95 sm:inline-flex"
+            className="group hidden items-center gap-2 bg-brand-gradient rounded-full px-5 py-2.5 text-sm font-bold text-white shadow-glow transition-all duration-300 hover:brightness-110 active:scale-95 sm:inline-flex"
           >
             Preventivo
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -100,9 +96,9 @@ export const Header = () => {
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             id="menu-mobile"
             aria-label="Menu mobile"
-            className="overflow-hidden border-b border-slate-200 bg-paper/95 backdrop-blur-xl lg:hidden"
+            className="max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain border-b border-white/70 bg-paper/95 backdrop-blur-xl lg:hidden"
           >
-            <ul className="space-y-1 px-5 pb-6 pt-2">
+            <ul className="space-y-1 px-4 pb-6 pt-2 sm:px-5">
               {NAV_LINKS.map((link, i) => (
                 <motion.li
                   key={link.path}
@@ -114,7 +110,7 @@ export const Header = () => {
                     to={link.path}
                     data-testid={`nav-mobile-link-${link.label.toLowerCase().replace(/\s/g, "-")}`}
                     className={({ isActive }) =>
-                      `block rounded-xl px-4 py-3 font-display text-2xl font-bold tracking-tight ${
+                      `block rounded-xl px-4 py-2.5 font-display text-xl font-bold tracking-tight ${
                         isActive ? "text-brand-dark" : "text-ink hover:text-brand-dark"
                       }`
                     }
@@ -127,7 +123,7 @@ export const Header = () => {
                 <Link
                   to="/contatti"
                   data-testid="nav-cta-quote-mobile"
-                  className="flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-bold text-paper active:scale-95"
+                  className="flex items-center justify-center gap-2 bg-brand-gradient rounded-full px-6 py-3.5 text-sm font-bold text-white shadow-glow active:scale-95"
                 >
                   Richiedi un preventivo
                   <ArrowRight className="h-4 w-4" />

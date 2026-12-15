@@ -25,7 +25,7 @@ export const PrivacyPolicyPage = () => {
             aria-label="Indice della pagina"
             className="mt-10 rounded-2xl border border-slate-200 bg-white p-6"
           >
-            <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-brand-dark">
+            <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-brand-dark">
               Indice
             </p>
             <ul className="space-y-2 text-sm">
@@ -39,7 +39,7 @@ export const PrivacyPolicyPage = () => {
 					  block: "start",
 					});
 				  }}
-				  className="text-left text-slate-600 transition-colors hover:text-brand-dark"
+				  className="text-left text-slate-700 transition-colors hover:text-brand-dark"
 				>
 				  {s.title}
 				</button>
@@ -57,7 +57,7 @@ export const PrivacyPolicyPage = () => {
                   {s.title}
                 </h2>
                 {s.body.map((p, j) => (
-                  <p key={j} className="mt-3 text-sm leading-relaxed text-slate-600">
+                  <p key={j} className="mt-3 text-sm leading-relaxed text-slate-700">
                     {p}
                   </p>
                 ))}

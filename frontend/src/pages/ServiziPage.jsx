@@ -21,7 +21,7 @@ export const ServiziPage = () => {
           className="pointer-events-none absolute -top-24 left-1/3 h-96 w-96 rounded-full bg-iris/10 blur-[120px]"
           aria-hidden="true"
         />
-        <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-12 sm:px-8 sm:pt-16">
+        <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-12 sm:px-8 sm:pt-16">
           <SectionHeading
             eyebrow="I miei servizi"
             title="Tante aree di competenza, un unico interlocutore"
@@ -30,7 +30,7 @@ export const ServiziPage = () => {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8 lg:pb-28">
+      <section className="mx-auto max-w-7xl px-4 pb-16 sm:pb-20 sm:px-8 lg:pb-28">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s, i) => (
             <ServiceCard key={s.id} service={s} detailed index={i} />
@@ -39,7 +39,7 @@ export const ServiziPage = () => {
       </section>
 
       <section className="border-y border-slate-200 bg-white">
-        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:py-20 sm:px-8 lg:py-24">
           <SectionHeading
             eyebrow="Come lavoro"
             title="Dal primo contatto al supporto continuo"
@@ -55,7 +55,7 @@ export const ServiziPage = () => {
                   <h3 className="mt-2 font-display text-lg font-bold tracking-tight text-ink">
                     {p.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{p.text}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-700">{p.text}</p>
                 </li>
               </Reveal>
             ))}

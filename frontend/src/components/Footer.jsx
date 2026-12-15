@@ -10,12 +10,12 @@ export const Footer = () => {
   return (
     <footer
       data-testid="footer-container"
-      className="border-t-2 border-brand/60 bg-ink pb-20 text-slate-300 sm:pb-0"
+      className="border-t-2 border-brand bg-ink pb-28 text-slate-200 sm:pb-0"
     >
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
           <Logo light />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-300">
             {BUSINESS.claim} per privati, professionisti e piccole imprese.
             Tecnologia chiara, solida e su misura, {BUSINESS.city} {BUSINESS.province}.
           </p>
@@ -24,7 +24,7 @@ export const Footer = () => {
             target="_blank"
             rel="noopener noreferrer"
             data-testid="footer-whatsapp-link"
-            className="mt-6 inline-flex items-center gap-2 rounded-full border border-slate-600 px-4 py-2 text-sm font-semibold text-paper transition-colors hover:border-brand hover:text-brand"
+            className="mt-6 inline-flex items-center gap-2 rounded-full border border-slate-600 px-4 py-2 text-sm font-semibold text-paper transition-colors hover:border-brand hover:text-brand-cyan"
           >
             <MessageCircle className="h-4 w-4" />
             WhatsApp
@@ -32,7 +32,7 @@ export const Footer = () => {
         </div>
 
         <nav aria-label="Pagine del sito">
-          <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-brand">
+          <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-brand">
             Pagine
           </h3>
           <ul className="mt-4 space-y-2.5 text-sm">
@@ -40,7 +40,7 @@ export const Footer = () => {
               <li key={l.path}>
                 <Link
                   to={l.path}
-                  className="transition-colors hover:text-brand"
+                  className="transition-colors hover:text-brand-cyan"
                   data-testid={`footer-link-${l.label.toLowerCase().replace(/\s/g, "-")}`}
                 >
                   {l.label}
@@ -51,13 +51,13 @@ export const Footer = () => {
         </nav>
 
         <div>
-          <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-brand">
+          <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-brand">
             Servizi
           </h3>
           <ul className="mt-4 space-y-2.5 text-sm">
             {SERVICES.map((s) => (
               <li key={s.id}>
-                <Link to="/servizi" className="transition-colors hover:text-brand">
+                <Link to="/servizi" className="transition-colors hover:text-brand-cyan">
                   {s.title}
                 </Link>
               </li>
@@ -66,7 +66,7 @@ export const Footer = () => {
         </div>
 
         <div>
-          <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-brand">
+          <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-brand">
             Contatti
           </h3>
           <ul className="mt-4 space-y-3.5 text-sm">
@@ -74,7 +74,7 @@ export const Footer = () => {
               <a
                 href={telLink}
                 data-testid="footer-phone-link"
-                className="flex items-start gap-2.5 transition-colors hover:text-brand"
+                className="flex items-start gap-2.5 transition-colors hover:text-brand-cyan"
               >
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
                 {BUSINESS.phoneDisplay}
@@ -84,7 +84,7 @@ export const Footer = () => {
               <a
                 href={`mailto:${BUSINESS.email}`}
                 data-testid="footer-email-link"
-                className="flex items-start gap-2.5 transition-colors hover:text-brand"
+                className="flex items-start gap-2.5 transition-colors hover:text-brand-cyan"
               >
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
                 {BUSINESS.email}
@@ -101,7 +101,7 @@ export const Footer = () => {
       </div>
 
       <div className="border-t border-ink-600">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-6 text-xs text-slate-500 sm:flex-row sm:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-6 text-xs text-slate-300 sm:flex-row sm:px-8">
           <p>
             © {year} {BUSINESS.name} · {BUSINESS.city} {BUSINESS.province} ·{" "}
             {BUSINESS.piva}
@@ -109,7 +109,7 @@ export const Footer = () => {
           <Link
             to="/privacy-policy"
             data-testid="footer-privacy-link"
-            className="transition-colors hover:text-brand"
+            className="transition-colors hover:text-brand-cyan"
           >
             Privacy Policy
           </Link>

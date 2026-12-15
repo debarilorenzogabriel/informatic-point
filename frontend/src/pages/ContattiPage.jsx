@@ -26,7 +26,7 @@ const validate = (form) => {
 };
 
 const inputClass = (error) =>
-  `w-full rounded-xl border bg-white px-4 py-3 text-sm text-ink placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-brand/60 ${
+  `w-full rounded-xl border bg-white px-4 py-3 text-sm text-ink placeholder:text-slate-600 transition-colors focus:outline-none focus:ring-2 focus:ring-brand/60 ${
     error ? "border-red-400 focus:ring-red-300" : "border-slate-300 focus:border-brand"
   }`;
 
@@ -119,7 +119,7 @@ export const ContattiPage = () => {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8 lg:pb-28">
+      <section className="mx-auto max-w-7xl px-4 pb-28 sm:pb-20 sm:px-8 lg:pb-28">
         <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr]">
           <Reveal>
             <form
@@ -138,7 +138,7 @@ export const ContattiPage = () => {
                     data-testid="input-name"
                     type="text"
                     autoComplete="name"
-                    placeholder="Lorenzo"
+                    placeholder="Mario Rossi"
                     value={form.name}
                     onChange={set("name")}
                     className={inputClass(errors.name)}
@@ -159,7 +159,7 @@ export const ContattiPage = () => {
                     data-testid="input-email"
                     type="email"
                     autoComplete="email"
-                    placeholder="debari.lorenzogabriel@gmail.com"
+                    placeholder="nome@azienda.it"
                     value={form.email}
                     onChange={set("email")}
                     className={inputClass(errors.email)}
@@ -173,14 +173,14 @@ export const ContattiPage = () => {
 
                 <div>
                   <label htmlFor="phone" className="mb-1.5 block text-sm font-semibold text-ink">
-                    Telefono <span className="font-normal text-slate-400">(facoltativo)</span>
+                    Telefono <span className="font-normal text-slate-600">(facoltativo)</span>
                   </label>
                   <input
                     id="phone"
                     data-testid="input-phone"
                     type="tel"
                     autoComplete="tel"
-                    placeholder="+393664366208"
+                    placeholder="+39 333 000 0000"
                     value={form.phone}
                     onChange={set("phone")}
                     className={inputClass(errors.phone)}
@@ -242,9 +242,9 @@ export const ContattiPage = () => {
                   type="checkbox"
                   checked={form.consent}
                   onChange={set("consent")}
-                  className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-[#06B6D4]"
+                  className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-[#006BFF]"
                 />
-                <label htmlFor="consent" className="text-xs leading-relaxed text-slate-500">
+                <label htmlFor="consent" className="text-xs leading-relaxed text-slate-600">
                   Ho letto e accetto l'{" "}
                   <Link to="/privacy-policy" className="font-semibold text-brand-dark underline">
                     informativa sulla privacy
@@ -281,7 +281,7 @@ export const ContattiPage = () => {
           </Reveal>
 
           <Reveal delay={0.12}>
-            <aside className="flex h-full flex-col gap-6 rounded-3xl bg-ink p-7 text-slate-300 sm:p-9">
+            <aside className="flex h-full flex-col gap-6 rounded-[1.6rem] bg-ink-800 p-6 shadow-premium sm:p-7 text-slate-300 sm:p-9">
               <div>
                 <h3 className="font-display text-xl font-bold tracking-tight text-paper">
                   Recapiti diretti
@@ -300,7 +300,7 @@ export const ContattiPage = () => {
                           <c.icon className="h-5 w-5" />
                         </span>
                         <span>
-                          <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400">
+                          <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-slate-300">
                             {c.label}
                           </span>
                           <span className="text-sm font-semibold text-paper group-hover:text-brand">
