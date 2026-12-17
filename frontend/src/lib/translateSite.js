@@ -258,7 +258,7 @@ Object.assign(EXACT, {
 
   // Featured products and portfolio
   "Prodotto di punta": "Flagship product",
-  "Dichiarazioni di conformità, senza caos tra i documenti": "Declarations of conformity, without document chaos",
+  "Dichiarazioni di conformità, senza caos tra i documenti": "ITA Declarations of conformity, without document chaos",
   "Applicazione web locale per creare in modo semplice e organizzato le Dichiarazioni di conformità, con gestione dei documenti e apertura delle Dichiarazioni in PDF.": "Local web application to create declarations of conformity simply and in an organised way, with document management and PDF opening.",
   "Creazione guidata delle Dichiarazioni di conformità": "Guided creation of declarations of conformity",
   "Gestione organizzata dei documenti": "Organised document management",
@@ -371,7 +371,7 @@ Object.assign(EXACT, {
   "Nuova nota": "New note",
   "Scrivi qui il tuo appunto…": "Write your note here…",
   "Senza titolo": "Untitled",
-  "Notes": "Notes",
+  "Note": "Notes",
   "Etichette": "Labels",
   "Impostazioni": "Settings",
   "+ Nuova nota": "+ New note",
@@ -939,7 +939,7 @@ export function translateText(value) {
     }
   }
 
-  let translated = core;
+  let translated = core.replaceAll("Bible Notes", "\uE000BIBLE_NOTES\uE001");
   for (const [italian, english] of sortedPhrases) {
     if (italian === "Italia") {
       translated = translated.replace(/\bItalia\b/g, english);
@@ -951,6 +951,7 @@ export function translateText(value) {
   for (const [italian, english] of exactFragments) {
     if (translated.includes(italian)) translated = translated.split(italian).join(english);
   }
+  translated = translated.replaceAll("\uE000BIBLE_NOTES\uE001", "Bible Notes");
   translationCache.set(core, translated);
   return `${leading}${translated}${trailing}`;
 }
