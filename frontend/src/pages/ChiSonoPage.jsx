@@ -69,7 +69,7 @@ export const ChiSonoPage = () => {
           </div>
 
           <Reveal delay={0.15}>
-            <div className="relative">
+            <div className="relative mx-auto w-full max-w-[430px]">
               <div
                 className="absolute inset-3 sm:-inset-3 rounded-[2rem] bg-gradient-to-br from-brand/35 to-iris/35 opacity-70 blur-2xl"
                 aria-hidden="true"
@@ -80,7 +80,7 @@ export const ChiSonoPage = () => {
                 loading="lazy" decoding="async"
                 width="800"
                 height="1200"
-                className="relative aspect-[4/5] w-full rounded-[1.6rem] object-cover object-[50%_20%] shadow-premium sm:aspect-[4/3] sm:object-[50%_28%]"
+                className="relative aspect-[4/5] w-full rounded-[1.6rem] object-cover object-[50%_16%] shadow-premium"
               />
               <div className="absolute -bottom-8 left-4 right-4 flex sm:left-6 sm:right-auto items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xl shadow-ink/10">
                 <LogoMark className="h-11 w-11" />

@@ -63,7 +63,16 @@ export const Header = () => {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <Link
+            to={location.pathname === "/en" ? "/" : "/en"}
+            aria-label={location.pathname === "/en" ? "Passa alla versione italiana" : "Switch to English version"}
+            title={location.pathname === "/en" ? "Italiano" : "English"}
+            className="inline-flex h-10 items-center gap-1.5 rounded-full border border-slate-300 bg-white/80 px-3 text-sm font-extrabold text-ink transition-colors hover:border-brand hover:text-brand-dark"
+          >
+            <span aria-hidden="true" className="text-base leading-none">{location.pathname === "/en" ? "🇮🇹" : "🇬🇧"}</span>
+            {location.pathname === "/en" ? "IT" : "EN"}
+          </Link>
           <Link
             to="/contatti"
             data-testid="nav-cta-quote"
