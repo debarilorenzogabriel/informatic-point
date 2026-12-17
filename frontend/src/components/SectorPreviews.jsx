@@ -1,11 +1,58 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, BriefcaseBusiness, Hammer, MessageCircle, ShoppingBag } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, CalendarCheck, Hammer, MessageCircle, ShoppingBag, UtensilsCrossed } from "lucide-react";
 import { waLink } from "@/lib/contact";
 import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
 
 /* Preview settoriali dichiarate: nomi, servizi, prodotti e prezzi sono fittizi. */
+
+const RESTAURANT_MENU = {
+  Antipasti: [["Burrata e pomodorini", "€9"], ["Polpo alla brace", "€14"]],
+  Primi: [["Orecchiette alle cime di rapa", "€12"], ["Spaghetti ai frutti di mare", "€16"]],
+  Dolci: [["Tiramisù della casa", "€6"], ["Pasticciotto leccese", "€5"]],
+};
+
+const RestaurantPreview = () => {
+  const [cat, setCat] = useState("Primi");
+  const [people, setPeople] = useState(2);
+  const [time, setTime] = useState("20:30");
+  const msg = `Ciao, vorrei un sito come la preview ristorante (esempio): prenotazione per ${people} persone alle ${time}.`;
+  return (
+    <div>
+      <div className="flex justify-center gap-2">
+        {Object.keys(RESTAURANT_MENU).map((c) => (
+          <button key={c} type="button" onClick={() => setCat(c)} aria-pressed={cat === c}
+            className={`rounded-full px-4 py-1.5 text-xs font-bold ${cat === c ? "bg-[#b45309] text-white" : "bg-amber-100 text-amber-900"}`}>{c}</button>
+        ))}
+      </div>
+      <ul className="mx-auto max-w-md space-y-3 py-6">
+        {RESTAURANT_MENU[cat].map(([name, price]) => (
+          <li key={name} className="flex items-baseline gap-2 text-sm">
+            <span className="font-semibold text-stone-800">{name}</span>
+            <span className="flex-1 border-b border-dotted border-stone-300" />
+            <span className="font-extrabold text-[#b45309]">{price}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="grid gap-3 border-t border-amber-900/10 bg-white px-4 py-5 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+        <label className="text-xs font-bold text-stone-600">Persone
+          <input type="number" min="1" max="20" value={people} onChange={(e) => setPeople(e.target.value)}
+            className="mt-1 w-full rounded-lg border border-stone-200 px-3 py-2 text-sm" /></label>
+        <label className="text-xs font-bold text-stone-600">Orario
+          <input type="time" value={time} onChange={(e) => setTime(e.target.value)}
+            className="mt-1 w-full rounded-lg border border-stone-200 px-3 py-2 text-sm" /></label>
+        <a href={waLink(msg)} target="_blank" rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#128C4B] px-5 py-2.5 text-sm font-bold text-white active:scale-95">
+          <MessageCircle className="h-4 w-4" /> Prenota su WhatsApp
+        </a>
+      </div>
+      <p className="flex items-center justify-center gap-1.5 pt-4 text-[11px] text-stone-500">
+        <CalendarCheck className="h-3.5 w-3.5" /> Esempio dimostrativo: nome, menu e prezzi sono inventati per la preview.
+      </p>
+    </div>
+  );
+};
 
 const SHOP_PRODUCTS = [
   { id: "olio", category: "Dispensa", name: "Olio extravergine esempio", price: 12 },
@@ -165,6 +212,12 @@ const ArtisanPreview = () => {
 
 const TABS = [
   {
+    id: "ristorante", label: "Ristorante", icon: UtensilsCrossed,
+    title: "Trattoria del Porto", subtitle: "Cucina pugliese · Molfetta · menu e prenotazione WhatsApp",
+    shell: "bg-[#fffaf2]", header: "bg-[#2b1a12] text-[#fff7e8]", accent: "text-amber-300",
+    component: <RestaurantPreview />,
+  },
+  {
     id: "negozio", label: "Negozio", icon: ShoppingBag,
     title: "Bottega Esempio", subtitle: "Catalogo, carrello semplice e ordine WhatsApp",
     shell: "bg-[#f4fbf6]", header: "bg-emerald-950 text-white", accent: "text-emerald-300",
@@ -185,7 +238,7 @@ const TABS = [
 ];
 
 const SectorPreviews = () => {
-  const [activeId, setActiveId] = useState("negozio");
+  const [activeId, setActiveId] = useState("ristorante");
   const active = useMemo(() => TABS.find((tab) => tab.id === activeId), [activeId]);
 
   return (
@@ -193,7 +246,7 @@ const SectorPreviews = () => {
       <SectionHeading
         align="center"
         eyebrow="Preview per settore"
-        title="Tre esempi, tre modi di ricevere richieste"
+        title="Quattro esempi, quattro modi di ricevere richieste"
         subtitle="Preview minimali e interattive, dichiarate come esempi: nomi, servizi, prodotti e prezzi sono fittizi."
       />
       <div className="mt-9 flex flex-wrap justify-center gap-2" role="group" aria-label="Scegli preview settoriale">

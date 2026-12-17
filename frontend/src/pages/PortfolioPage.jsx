@@ -7,7 +7,6 @@ import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
 import CTABanner from "@/components/CTABanner";
 import FeaturedProducts from "@/components/FeaturedProducts";
-import RestaurantPreview from "@/components/RestaurantPreview";
 import SectorPreviews from "@/components/SectorPreviews";
 
 export const PortfolioPage = () => {
@@ -25,7 +24,6 @@ export const PortfolioPage = () => {
       </section>
 
       <FeaturedProducts />
-      <RestaurantPreview />
       <SectorPreviews />
 
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:pb-20 sm:px-8 lg:pb-28">
