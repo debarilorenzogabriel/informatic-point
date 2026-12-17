@@ -911,6 +911,10 @@ const PATTERNS = [
 
 const normalize = (value) => value.replace(/\s+/g, " ").trim();
 const sortedPhrases = [...PHRASES].sort((a, b) => b[0].length - a[0].length);
+const exactFragments = Object.entries(EXACT)
+  .filter(([italian]) => italian.length >= 4)
+  .sort((a, b) => b[0].length - a[0].length);
+const translationCache = new Map();
 
 export function translateText(value) {
   if (!value || typeof value !== "string") return value;
@@ -918,7 +922,11 @@ export function translateText(value) {
   const trailing = value.match(/\s*$/)?.[0] || "";
   const core = normalize(value);
   if (!core) return value;
-  if (EXACT[core]) return `${leading}${EXACT[core]}${trailing}`;
+  if (translationCache.has(core)) return `${leading}${translationCache.get(core)}${trailing}`;
+  if (EXACT[core]) {
+    translationCache.set(core, EXACT[core]);
+    return `${leading}${EXACT[core]}${trailing}`;
+  }
 
   for (const [pattern, replacement] of PATTERNS) {
     const match = core.match(pattern);
@@ -926,6 +934,7 @@ export function translateText(value) {
       const translated = typeof replacement === "function"
         ? replacement(match)
         : core.replace(pattern, replacement);
+      translationCache.set(core, translated);
       return `${leading}${translated}${trailing}`;
     }
   }
@@ -939,12 +948,10 @@ export function translateText(value) {
     }
   }
   // Exact fragments can appear inside dynamic labels and messages.
-  const fragments = Object.entries(EXACT)
-    .filter(([italian]) => italian.length >= 4 && translated.includes(italian))
-    .sort((a, b) => b[0].length - a[0].length);
-  for (const [italian, english] of fragments) {
-    translated = translated.split(italian).join(english);
+  for (const [italian, english] of exactFragments) {
+    if (translated.includes(italian)) translated = translated.split(italian).join(english);
   }
+  translationCache.set(core, translated);
   return `${leading}${translated}${trailing}`;
 }
 
@@ -1026,15 +1033,36 @@ function translateNode(node) {
 export function installEnglishTranslator() {
   document.documentElement.lang = "en";
   let applying = false;
+  let scheduled = false;
+  let observer;
+
   const apply = (root = document) => {
     if (applying) return;
     applying = true;
+    observer?.disconnect();
     try {
-      if (document.title) document.title = translateText(document.title);
+      if (document.title) {
+        const translatedTitle = translateText(document.title);
+        if (translatedTitle !== document.title) document.title = translatedTitle;
+      }
       translateNode(root);
     } finally {
       applying = false;
+      observer?.observe(document.documentElement, {
+        childList: true,
+        subtree: true,
+        characterData: true,
+      });
     }
+  };
+
+  const scheduleApply = () => {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(() => {
+      scheduled = false;
+      apply(document.querySelector("main") || document);
+    });
   };
 
   const markEdited = (event) => {
@@ -1043,37 +1071,40 @@ export function installEnglishTranslator() {
     }
   };
   document.addEventListener("input", markEdited, true);
-  const reapplySoon = () => requestAnimationFrame(() => apply(document));
-  document.addEventListener("click", reapplySoon, true);
-  document.addEventListener("change", reapplySoon, true);
-  window.addEventListener("hashchange", reapplySoon);
-  apply(document);
+  document.addEventListener("click", scheduleApply, true);
+  document.addEventListener("change", scheduleApply, true);
+  window.addEventListener("hashchange", scheduleApply);
 
-  const observer = new MutationObserver((mutations) => {
+  observer = new MutationObserver((mutations) => {
     if (applying) return;
-    for (const mutation of mutations) {
-      if (mutation.type === "characterData") translateNode(mutation.target);
-      else if (mutation.type === "attributes") translateElement(mutation.target);
-      else mutation.addedNodes.forEach((node) => translateNode(node));
-    }
-    if (document.title) {
-      const translated = translateText(document.title);
-      if (translated !== document.title) document.title = translated;
+    applying = true;
+    observer.disconnect();
+    try {
+      for (const mutation of mutations) {
+        if (mutation.type === "characterData") translateNode(mutation.target);
+        else mutation.addedNodes.forEach((node) => translateNode(node));
+      }
+      if (document.title) {
+        const translatedTitle = translateText(document.title);
+        if (translatedTitle !== document.title) document.title = translatedTitle;
+      }
+    } finally {
+      applying = false;
+      observer.observe(document.documentElement, {
+        childList: true,
+        subtree: true,
+        characterData: true,
+      });
     }
   });
-  observer.observe(document.documentElement, {
-    childList: true,
-    subtree: true,
-    characterData: true,
-    attributes: true,
-    attributeFilter: [...ATTRS, "content", "href"],
-  });
+
+  apply(document);
 
   return () => {
     observer.disconnect();
     document.removeEventListener("input", markEdited, true);
-    document.removeEventListener("click", reapplySoon, true);
-    document.removeEventListener("change", reapplySoon, true);
-    window.removeEventListener("hashchange", reapplySoon);
+    document.removeEventListener("click", scheduleApply, true);
+    document.removeEventListener("change", scheduleApply, true);
+    window.removeEventListener("hashchange", scheduleApply);
   };
 }
