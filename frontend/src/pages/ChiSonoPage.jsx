@@ -1,7 +1,7 @@
 import { Target, MapPin, GraduationCap } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
 import { VALUES, STACK_CHIPS, IMAGES } from "@/data/site";
-import { LORENZO_PHOTO } from "@/data/lorenzoPhoto";
+import { LORENZO_CHI_SONO_PHOTO } from "@/data/lorenzoChiSonoPhoto";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
 import CTABanner from "@/components/CTABanner";
@@ -75,11 +75,11 @@ export const ChiSonoPage = () => {
                 aria-hidden="true"
               />
               <img
-                src={LORENZO_PHOTO}
+                src={LORENZO_CHI_SONO_PHOTO}
                 alt="Lorenzo Gabriel de Bari, fondatore di Informatic Point"
                 loading="lazy" decoding="async"
-                width="640"
-                height="640"
+                width="800"
+                height="1200"
                 className="relative aspect-[4/5] w-full rounded-[1.6rem] object-cover object-[50%_20%] shadow-premium sm:aspect-[4/3] sm:object-[50%_28%]"
               />
               <div className="absolute -bottom-8 left-4 right-4 flex sm:left-6 sm:right-auto items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xl shadow-ink/10">
