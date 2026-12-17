@@ -371,7 +371,7 @@ Object.assign(EXACT, {
   "Nuova nota": "New note",
   "Scrivi qui il tuo appunto…": "Write your note here…",
   "Senza titolo": "Untitled",
-  "Note": "Notes",
+  "Notes": "Notes",
   "Etichette": "Labels",
   "Impostazioni": "Settings",
   "+ Nuova nota": "+ New note",
