@@ -20,11 +20,11 @@ const FlagIcon = ({ lang }) => lang === "en" ? (
 );
 
 const getSiteLanguage = () => {
-  try { return sessionStorage.getItem("informatic-point-lang") === "en" ? "en" : "it"; } catch { return "it"; }
+  try { return localStorage.getItem("informatic-point-lang") === "en" ? "en" : "it"; } catch { return "it"; }
 };
 
 const setSiteLanguage = (lang) => {
-  try { sessionStorage.setItem("informatic-point-lang", lang); } catch {}
+  try { localStorage.setItem("informatic-point-lang", lang); } catch {}
   window.location.reload();
 };
 
