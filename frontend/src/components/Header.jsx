@@ -5,10 +5,38 @@ import { Menu, X, ArrowRight } from "lucide-react";
 import { Logo } from "./Logo";
 import { NAV_LINKS } from "@/data/site";
 
+const FlagIcon = ({ lang }) => lang === "en" ? (
+  <svg viewBox="0 0 60 40" className="h-5 w-7 shrink-0 overflow-hidden rounded-[4px] shadow-sm ring-1 ring-black/10" role="img" aria-label="Bandiera Regno Unito">
+    <rect width="60" height="40" fill="#012169"/>
+    <path d="M0 0l60 40M60 0L0 40" stroke="#fff" strokeWidth="8"/>
+    <path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" strokeWidth="3"/>
+    <path d="M30 0v40M0 20h60" stroke="#fff" strokeWidth="13"/>
+    <path d="M30 0v40M0 20h60" stroke="#C8102E" strokeWidth="8"/>
+  </svg>
+) : (
+  <svg viewBox="0 0 60 40" className="h-5 w-7 shrink-0 overflow-hidden rounded-[4px] shadow-sm ring-1 ring-black/10" role="img" aria-label="Bandiera Italia">
+    <rect width="20" height="40" fill="#009246"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#CE2B37"/>
+  </svg>
+);
+
+const getSiteLanguage = () => {
+  try { return localStorage.getItem("informatic-point-lang") === "en" ? "en" : "it"; } catch { return "it"; }
+};
+
+const setSiteLanguage = (lang) => {
+  try { localStorage.setItem("informatic-point-lang", lang); } catch {}
+  const value = lang === "en" ? "/it/en" : "/it/it";
+  document.cookie = `googtrans=${value}; path=/; max-age=31536000; SameSite=Lax`;
+  document.cookie = `googtrans=${value}; path=/informatic-point/; max-age=31536000; SameSite=Lax`;
+  window.location.reload();
+};
+
 export const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const lang = getSiteLanguage();
+  const nextLang = lang === "en" ? "it" : "en";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -64,15 +92,16 @@ export const Header = () => {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <Link
-            to={location.pathname === "/en" ? "/" : "/en"}
-            aria-label={location.pathname === "/en" ? "Passa alla versione italiana" : "Switch to English version"}
-            title={location.pathname === "/en" ? "Italiano" : "English"}
-            className="inline-flex h-10 items-center gap-1.5 rounded-full border border-slate-300 bg-white/80 px-3 text-sm font-extrabold text-ink transition-colors hover:border-brand hover:text-brand-dark"
+          <button
+            type="button"
+            onClick={() => setSiteLanguage(nextLang)}
+            aria-label={nextLang === "en" ? "Translate the whole website into English" : "Traduci tutto il sito in italiano"}
+            title={nextLang === "en" ? "English" : "Italiano"}
+            className="notranslate inline-flex h-10 items-center gap-2 rounded-full border border-slate-300 bg-white/90 px-3 text-sm font-extrabold text-ink shadow-sm transition-colors hover:border-brand hover:text-brand-dark"
           >
-            <span aria-hidden="true" className="text-base leading-none">{location.pathname === "/en" ? "🇮🇹" : "🇬🇧"}</span>
-            {location.pathname === "/en" ? "IT" : "EN"}
-          </Link>
+            <FlagIcon lang={nextLang} />
+            {nextLang.toUpperCase()}
+          </button>
           <Link
             to="/contatti"
             data-testid="nav-cta-quote"

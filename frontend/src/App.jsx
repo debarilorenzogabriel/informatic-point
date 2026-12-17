@@ -41,17 +41,50 @@ class ErrorBoundary extends Component {
   }
 }
 
+const EnglishRedirect = () => {
+  useEffect(() => {
+    try { localStorage.setItem("informatic-point-lang", "en"); } catch {}
+    document.cookie = "googtrans=/it/en; path=/; max-age=31536000; SameSite=Lax";
+    document.cookie = "googtrans=/it/en; path=/informatic-point/; max-age=31536000; SameSite=Lax";
+    window.location.hash = "#/";
+    window.location.reload();
+  }, []);
+  return <p className="px-5 py-32 text-center text-sm" role="status">Loading English version…</p>;
+};
+
 const GrowthPagesWrapper = ({ page }) => {
   const [mod, setMod] = useState(null);
   useEffect(() => { import("@/pages/GrowthPages").then(setMod); }, []);
   if (!mod) return <p className="px-5 py-32 text-center text-sm" role="status">Caricamento…</p>;
-  const C = { service: mod.ServiceDetailPage, guides: mod.GuidesPage, guide: mod.GuideDetailPage, cases: mod.CaseStudiesPage, en: mod.EnglishPage }[page];
+  const C = { service: mod.ServiceDetailPage, guides: mod.GuidesPage, guide: mod.GuideDetailPage, cases: mod.CaseStudiesPage, en: EnglishRedirect }[page];
   return <C />;
 };
 
 const App = () => {
   useLenis();
   useEffect(() => installLocalAnalytics(), []);
+  useEffect(() => {
+    let lang = "it";
+    try { lang = localStorage.getItem("informatic-point-lang") || "it"; } catch {}
+    if (lang !== "en") return;
+    document.documentElement.lang = "en";
+    window.googleTranslateElementInit = () => {
+      if (window.google?.translate?.TranslateElement) {
+        new window.google.translate.TranslateElement(
+          { pageLanguage: "it", includedLanguages: "en,it", autoDisplay: false },
+          "google_translate_element"
+        );
+      }
+    };
+    if (!document.querySelector('script[src*="translate.google.com/translate_a/element.js"]')) {
+      const script = document.createElement("script");
+      script.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+      script.async = true;
+      document.body.appendChild(script);
+    } else if (window.google?.translate?.TranslateElement) {
+      window.googleTranslateElementInit();
+    }
+  }, []);
 
   return (
     <ErrorBoundary>
@@ -63,6 +96,7 @@ const App = () => {
         >
           Salta al contenuto
         </a>
+        <div id="google_translate_element" className="hidden" aria-hidden="true" />
         <Header />
         <main id="contenuto" tabIndex="-1" className="min-h-screen overflow-x-clip pb-24 sm:pb-0">
           <Suspense fallback={<p className="px-5 py-32 text-center text-sm text-slate-700" role="status">Caricamento…</p>}>
@@ -78,7 +112,7 @@ const App = () => {
               <Route path="/guide/:slug" element={<GrowthPagesWrapper page="guide" />} />
               <Route path="/casi-studio" element={<GrowthPagesWrapper page="cases" />} />
               <Route path="/statistiche-locali" element={<LocalStatsPage />} />
-              <Route path="/en" element={<GrowthPagesWrapper page="en" />} />
+              <Route path="/en" element={<EnglishRedirect />} />
               <Route path="*" element={<HomePage />} />
             </Routes>
           </Suspense>
