@@ -25,9 +25,6 @@ const getSiteLanguage = () => {
 
 const setSiteLanguage = (lang) => {
   try { localStorage.setItem("informatic-point-lang", lang); } catch {}
-  const value = lang === "en" ? "/it/en" : "/it/it";
-  document.cookie = `googtrans=${value}; path=/; max-age=31536000; SameSite=Lax`;
-  document.cookie = `googtrans=${value}; path=/informatic-point/; max-age=31536000; SameSite=Lax`;
   window.location.reload();
 };
 

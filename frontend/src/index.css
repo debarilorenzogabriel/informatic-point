@@ -31,8 +31,3 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){:focus-visible{outline:3px solid Highlight!important;outline-offset:3px}}
 summary:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #0057d9;outline-offset:3px}
-
-/* Whole-site language switcher: keep Google Translate UI hidden */
-#google_translate_element,.goog-te-banner-frame,.goog-te-menu-frame,.skiptranslate iframe{display:none!important}
-body{top:0!important}
-.goog-text-highlight{background:transparent!important;box-shadow:none!important}
