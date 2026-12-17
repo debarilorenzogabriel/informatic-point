@@ -87,6 +87,7 @@ const EXACT = {
   "Fix / funzione Android": "Android fix / feature",
   "Automazione / database": "Automation / database",
   "Assistenza informatica": "IT support",
+  "Assistenza Informatica": "IT Support",
   "Una pagina per presentare un servizio o raccogliere contatti.": "One page to present a service or collect enquiries.",
   "Design responsive": "Responsive design",
   "Testi guidati e CTA WhatsApp": "Guided copy and WhatsApp call to action",
@@ -931,7 +932,11 @@ export function translateText(value) {
 
   let translated = core;
   for (const [italian, english] of sortedPhrases) {
-    if (translated.includes(italian)) translated = translated.split(italian).join(english);
+    if (italian === "Italia") {
+      translated = translated.replace(/\bItalia\b/g, english);
+    } else if (translated.includes(italian)) {
+      translated = translated.split(italian).join(english);
+    }
   }
   // Exact fragments can appear inside dynamic labels and messages.
   const fragments = Object.entries(EXACT)
@@ -968,7 +973,7 @@ function translateUrl(value) {
 }
 
 function translateElement(element) {
-  if (!(element instanceof Element) || SKIP_TAGS.has(element.tagName)) return;
+  if (!(element instanceof Element) || SKIP_TAGS.has(element.tagName) || element.closest(".notranslate")) return;
   for (const attr of ATTRS) {
     const current = element.getAttribute(attr);
     if (current) {
@@ -1002,7 +1007,7 @@ function translateNode(node) {
   if (!node) return;
   if (node.nodeType === Node.TEXT_NODE) {
     const parent = node.parentElement;
-    if (!parent || SKIP_TAGS.has(parent.tagName) || parent.closest("[data-no-translate]")) return;
+    if (!parent || SKIP_TAGS.has(parent.tagName) || parent.closest("[data-no-translate], .notranslate")) return;
     const translated = translateText(node.nodeValue);
     if (translated !== node.nodeValue) node.nodeValue = translated;
     return;
