@@ -44,7 +44,7 @@ class ErrorBoundary extends Component {
 
 const EnglishRedirect = () => {
   useEffect(() => {
-    try { localStorage.setItem("informatic-point-lang", "en"); } catch {}
+    try { sessionStorage.setItem("informatic-point-lang", "en"); } catch {}
     window.location.hash = "#/";
     window.location.reload();
   }, []);
@@ -63,8 +63,9 @@ const App = () => {
   useLenis();
   useEffect(() => installLocalAnalytics(), []);
   useEffect(() => {
+    try { localStorage.removeItem("informatic-point-lang"); } catch {}
     let lang = "it";
-    try { lang = localStorage.getItem("informatic-point-lang") || "it"; } catch {}
+    try { lang = sessionStorage.getItem("informatic-point-lang") || "it"; } catch {}
     if (lang !== "en") return undefined;
     return installEnglishTranslator();
   }, []);
