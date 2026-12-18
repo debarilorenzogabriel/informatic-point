@@ -30,6 +30,8 @@ export const BUSINESS = {
   // NOTE: dati segnaposto — completa con i tuoi riferimenti fiscali
   piva: "P.IVA / C.F. — Lavoratore autonomo occasionale (ex art. 2222 c.c.)",
   legalOwner: "Titolare: Lorenzo Gabriel de Bari",
+  instagram: "https://www.instagram.com/informatic_point/",
+  facebook: "https://www.facebook.com/informaticpoint.it/",
 };
 
 export const NAV_LINKS = [

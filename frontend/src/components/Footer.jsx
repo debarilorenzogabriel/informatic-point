@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
+import { Phone, Mail, MapPin, MessageCircle, Instagram, Facebook } from "lucide-react";
 import { Logo } from "./Logo";
 import { BUSINESS, NAV_LINKS } from "@/data/site";
 import { WA_DEFAULT, telLink } from "@/lib/contact";
@@ -82,6 +82,30 @@ export const Footer = () => {
               >
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
                 {BUSINESS.email}
+              </a>
+            </li>
+            <li>
+              <a
+                href={BUSINESS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="footer-instagram-link"
+                className="flex items-start gap-2.5 transition-colors hover:text-brand-cyan"
+              >
+                <Instagram className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+                Instagram · @informatic_point
+              </a>
+            </li>
+            <li>
+              <a
+                href={BUSINESS.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="footer-facebook-link"
+                className="flex items-start gap-2.5 transition-colors hover:text-brand-cyan"
+              >
+                <Facebook className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+                Facebook · Informatic Point
               </a>
             </li>
             <li className="flex items-start gap-2.5">
