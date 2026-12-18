@@ -109,6 +109,7 @@ const Prices = () => {
                 </ul>
               </div>
             ))}
+            <p className="text-sm font-semibold text-slate-700">Tutti i prezzi sono indicativi e trattabili in base al lavoro.</p>
           </div>
           <div className="rounded-3xl border border-slate-200 bg-paper p-5 sm:p-6">
             <h3 className="font-display text-lg font-bold text-ink">Stima in 10 secondi</h3>

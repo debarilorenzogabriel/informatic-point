@@ -32,7 +32,7 @@ const PricingSection = () => (
     </div>
     ))}
     <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-relaxed text-slate-600">
-      Prezzi indicativi, IVA/regime fiscale da confermare nel preventivo. Dominio, hosting, licenze e costi di terzi non inclusi salvo indicazione scritta.
+      Tutti i prezzi sono indicativi e trattabili in base al lavoro. IVA/regime fiscale da confermare nel preventivo. Dominio, hosting, licenze e costi di terzi non inclusi salvo indicazione scritta.
     </p>
   </section>
 );
