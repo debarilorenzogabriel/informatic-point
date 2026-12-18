@@ -65,9 +65,9 @@ const BibleNotesTesterPopup = () => {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const fromInstagram = params.get("from") === "instagram";
+    const fromSocial = params.get("from") === "social";
     const testerHash = window.location.hash === "#biblenotes-tester";
-    if (!fromInstagram && !testerHash) return;
+    if (!fromSocial && !testerHash) return;
     try {
       if (sessionStorage.getItem("bible-notes-tester-popup-closed") === "1") return;
     } catch {}
