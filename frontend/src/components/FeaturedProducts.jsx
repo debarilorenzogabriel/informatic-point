@@ -109,6 +109,16 @@ const FeaturedProducts = ({ compact = false }) => (
             <p className="mt-1 font-semibold text-brand-dark">{product.tagline}</p>
             {!compact && <p className="mt-3 text-sm leading-relaxed text-slate-600">{product.description}</p>}
             <div className="device-frame mt-6 min-w-0"><div className="mb-2 flex items-center gap-1.5 px-2 pt-1" aria-hidden="true"><span className="h-2 w-2 rounded-full bg-[#FFB454]"/><span className="h-2 w-2 rounded-full bg-brand-cyan"/><span className="h-2 w-2 rounded-full bg-iris"/></div>{product.id === "dicoauto" ? <DiCoAutoDemo /> : <BibleNotesDemo />}</div>
+            {product.id === "bible-notes" && (
+              <div className="mt-5 rounded-2xl border border-[#BFD7F5] bg-[#F3F8FF] p-4">
+                <h4 className="font-display text-lg font-extrabold text-ink">Prova Bible Notes in anteprima</h4>
+                <p className="mt-1 text-sm leading-relaxed text-slate-600">Usa lo stesso account Google del Play Store. Il test è in revisione Google: se il secondo link non si apre ancora, riprova dopo l'approvazione. Resta nel test almeno 14 giorni.</p>
+                <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                  <a href="https://groups.google.com/g/bible-notes-tester" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full bg-[#2F7ED8] px-4 py-2.5 text-center text-sm font-bold text-white transition hover:brightness-110 active:scale-95">1. Unisciti al gruppo tester</a>
+                  <a href="https://play.google.com/apps/testing/it.lgdb.biblenotes" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full border border-[#2F7ED8] bg-white px-4 py-2.5 text-center text-sm font-bold text-[#003087] transition hover:bg-[#E1ECFF] active:scale-95">2. Accetta il test e scarica</a>
+                </div>
+              </div>
+            )}
             {!compact && (
               <ul className="mt-6 flex-1 space-y-2 text-sm text-slate-700">
                 {product.features.map((f) => <li key={f} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" />{f}</li>)}
