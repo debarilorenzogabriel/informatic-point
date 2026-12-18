@@ -115,6 +115,12 @@ const FeaturedProducts = ({ compact = false }) => (
                 <p className="mt-1 text-sm leading-relaxed text-slate-600">Gli aggiornamenti di DiCoAuto vengono gestiti direttamente in app, senza bisogno di scaricare manualmente dal web ogni volta.</p>
               </div>
             )}
+            {product.id === "dicoauto" && (
+              <div className="mt-3 rounded-2xl border border-[#BFE3DE] bg-[#F0FAF8] p-4">
+                <h4 className="font-display text-lg font-extrabold text-ink">File reali, sempre tuoi</h4>
+                <p className="mt-1 text-sm leading-relaxed text-slate-600">DiCoAuto lavora con file reali: se cancelli l'app, i file restano sul computer e puoi tornare a lavorarci manualmente.</p>
+              </div>
+            )}
             {product.id === "bible-notes" && (
               <div className="mt-5 rounded-2xl border border-[#BFD7F5] bg-[#F3F8FF] p-4">
                 <h4 className="font-display text-lg font-extrabold text-ink">Prova Bible Notes in anteprima</h4>

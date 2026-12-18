@@ -357,6 +357,8 @@ Object.assign(EXACT, {
   "Preview interattiva Bible Notes": "Interactive Bible Notes preview",
   "Aggiornamenti automatici in app": "Automatic in-app updates",
   "Gli aggiornamenti di DiCoAuto vengono gestiti direttamente in app, senza bisogno di scaricare manualmente dal web ogni volta.": "DiCoAuto updates are handled directly in the app, with no need to download manually from the web each time.",
+  "File reali, sempre tuoi": "Real files, always yours",
+  "DiCoAuto lavora con file reali: se cancelli l'app, i file restano sul computer e puoi tornare a lavorarci manualmente.": "DiCoAuto works with real files: if you delete the app, your files stay on your computer and you can go back to working on them manually.",
   "Prova Bible Notes in anteprima": "Try Bible Notes in preview",
   "Usa lo stesso account Google del Play Store. Il test è in revisione Google: se il secondo link non si apre ancora, riprova dopo l'approvazione. Resta nel test almeno 14 giorni.": "Use the same Google account as the Play Store. The test is under Google review: if the second link does not open yet, try again after approval. Stay in the test for at least 14 days.",
   "1. Unisciti al gruppo tester": "1. Join the tester group",
