@@ -152,16 +152,16 @@ export const SERVICES = [
   {
     id: "cad-tecnica",
     icon: DraftingCompass,
-    title: "Disegni CAD e Documentazione Tecnica",
-    short: "Tavole 2D, modelli 3D e documentazione per studi e aziende.",
-    subtitle: "Modellazione 2D/3D, disegni tecnici e schede prodotto.",
+    title: "Disegno CAD",
+    short: "Planimetrie e tavole impianti in AutoCAD, da schizzo, PDF o elenco materiali.",
+    subtitle: "Ridisegno CAD, tavole impianti e as-built ordinati.",
     description:
-      "Supporto tecnico specializzato per studi tecnici, artigiani e aziende industriali: tavole CAD 2D, modelli 3D e documentazione di progetto.",
+      "Trasformo indicazioni, disegni a mano, foto, PDF ed elenchi dei materiali utilizzati in elaborati CAD ordinati in AutoCAD. Servono misure o una planimetria di base per la scala corretta; progettazione e firma restano al tecnico abilitato.",
     features: [
-      "Disegno CAD 2D civile e industriale",
-      "Modellazione 3D parametrica",
-      "Digitalizzazione di schizzi e planimetrie",
-      "Documentazione tecnica e schede prodotto",
+      "Ridisegno da schizzo, foto o PDF",
+      "Tavole elettriche, meccaniche e idriche",
+      "Climatizzazione e rivelazione incendi",
+      "As-built ed elenco elaborati Excel",
     ],
   },
   {
@@ -210,12 +210,15 @@ export const SERVICES = [
 
 
 export const PRICING = [
-  { id:"landing", name:"Landing page", price:"da €290", detail:"Una pagina per presentare un servizio o raccogliere contatti.", includes:["Design responsive","Testi guidati e CTA WhatsApp","SEO di base"] },
-  { id:"vetrina", name:"Sito vetrina", price:"da €590", detail:"Sito aziendale completo per farsi trovare e contattare.", includes:["Fino a circa 6 pagine","Servizi, portfolio e contatti","SEO locale di base"] },
-  { id:"tracker", name:"Tracker Excel / Sheets", price:"da €90", detail:"Foglio con formule, totali e dashboard per il tuo lavoro.", includes:["Excel, Google Sheets o LibreOffice","Formule e menu a tendina","Esempi pronti all'uso"] },
-  { id:"android", name:"Fix / funzione Android", price:"da €120", detail:"Correzione bug o piccola funzione in app Kotlin esistente.", includes:["Analisi del problema","Kotlin / Jetpack Compose","Test manuale"] },
-  { id:"automazione", name:"Automazione / database", price:"da €150", detail:"Script, report o database per eliminare lavoro ripetitivo.", includes:["Python / JavaScript / SQL","Import ed export dati","Report automatici"] },
-  { id:"assistenza", name:"Assistenza informatica", price:"da €35/ora", detail:"PC, reti, configurazioni e supporto per privati e attività.", includes:["Diagnosi chiara","Intervento a Molfetta e dintorni","Preventivo prima di iniziare"] },
+  { id:"landing", area:"Software", name:"Landing page", price:"da €290", detail:"Una pagina per presentare un servizio o raccogliere contatti.", includes:["Design responsive","Testi guidati e CTA WhatsApp","SEO di base"] },
+  { id:"vetrina", area:"Software", name:"Sito vetrina", price:"da €590", detail:"Sito aziendale completo per farsi trovare e contattare.", includes:["Fino a circa 6 pagine","Servizi, portfolio e contatti","SEO locale di base"] },
+  { id:"tracker", area:"Software", name:"Tracker Excel / Sheets", price:"da €90", detail:"Foglio con formule, totali e dashboard per il tuo lavoro.", includes:["Excel, Google Sheets o LibreOffice","Formule e menu a tendina","Esempi pronti all'uso"] },
+  { id:"android", area:"Software", name:"Fix / funzione Android", price:"da €120", detail:"Correzione bug o piccola funzione in app Kotlin esistente.", includes:["Analisi del problema","Kotlin / Jetpack Compose","Test manuale"] },
+  { id:"automazione", area:"Software", name:"Automazione / database", price:"da €150", detail:"Script, report o database per eliminare lavoro ripetitivo.", includes:["Python / JavaScript / SQL","Import ed export dati","Report automatici"] },
+  { id:"assistenza", area:"Software", name:"Assistenza informatica", price:"da €35/ora", detail:"PC, reti, configurazioni e supporto per privati e attività.", includes:["Diagnosi chiara","Intervento a Molfetta e dintorni","Preventivo prima di iniziare"] },
+  { id:"cad-ridisegno", area:"Disegno CAD", name:"Ridisegno CAD", price:"da €50", detail:"Da schizzo, disegno a mano, foto o PDF a planimetria pulita in AutoCAD: civile base con muri, porte, finestre e layout.", includes:["Planimetria pulita in AutoCAD","Muri, porte, finestre e layout","Da schizzo, foto o PDF"] },
+  { id:"cad-impianti", area:"Disegno CAD", name:"Tavole impianti", price:"da €90", detail:"Tavole elettriche, meccaniche, idriche, climatizzazione e rivelazione incendi, anche dall'elenco dei materiali utilizzati.", includes:["Simboli, legenda e quote","Cartiglio ed elaborati ordinati","Anche da elenco materiali"] },
+  { id:"cad-asbuilt", area:"Disegno CAD", name:"Completo / As-built", price:"da €150", detail:"Aggiornamento di tavole esistenti con numerazione di dispositivi e materiali ed elenco elaborati Excel per tipologia.", includes:["Aggiornamento tavole esistenti","Numerazione dispositivi e materiali","Elenco elaborati Excel per tipologia"] },
 ];
 
 

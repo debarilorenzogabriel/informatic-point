@@ -11,9 +11,9 @@ import FaqSection from "@/components/FaqSection";
 
 export const ServiziPage = () => {
   useSEO({
-    title: "Servizi | Informatic Point — Siti Web, Assistenza IT, CAD e Software",
+    title: "Servizi | Informatic Point — Software e Disegno CAD",
     description:
-      "Scopri i servizi di Informatic Point a Molfetta: realizzazione siti web, assistenza informatica, social media, grafica e loghi, disegni CAD e gestionali personalizzati.",
+      "Servizi Informatic Point a Molfetta divisi in Software e Disegno CAD: siti web, Excel, app Android, ridisegno AutoCAD, tavole impianti e as-built.",
   });
 
   return (
@@ -26,18 +26,28 @@ export const ServiziPage = () => {
         <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-12 sm:px-8 sm:pt-16">
           <SectionHeading
             eyebrow="I miei servizi"
-            title="Tante aree di competenza, un unico interlocutore"
-            subtitle="Ogni progetto è diverso: trovo la soluzione giusta per il tuo obiettivo e il tuo budget, senza pacchetti preconfezionati."
+            title="Software e Disegno CAD, un unico interlocutore"
+            subtitle="Due macro-aree chiare: software per la tua attività e disegno CAD tecnico in AutoCAD, con pacchetti e prezzi di partenza trasparenti."
           />
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:pb-20 sm:px-8 lg:pb-28">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map((s, i) => (
-            <ServiceCard key={s.id} service={s} detailed index={i} />
-          ))}
-        </div>
+        {[
+          { title: "Software", ids: ["siti-web", "applicazioni-custom", "excel-office", "app-android", "database-automazioni"] },
+          { title: "Disegno CAD", ids: ["cad-tecnica"] },
+          { title: "Supporto e presenza online", ids: ["assistenza-it", "social-media", "grafica-loghi"] },
+        ].map((group) => (
+          <div key={group.title} className="mt-12 first:mt-0">
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink">{group.title}</h2>
+            {group.title === "Disegno CAD" && <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">Principalmente in AutoCAD: ridisegno da schizzo o PDF, tavole impianti anche da elenco materiali, completo/as-built con elenco elaborati Excel. Progettazione e firma restano al tecnico abilitato.</p>}
+            <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {SERVICES.filter((s) => group.ids.includes(s.id)).map((s, i) => (
+                <ServiceCard key={s.id} service={s} detailed index={i} />
+              ))}
+            </div>
+          </div>
+        ))}
       </section>
 
       <section className="border-y border-slate-200 bg-white">

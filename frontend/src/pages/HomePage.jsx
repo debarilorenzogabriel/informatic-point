@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Globe, MessageCircle, Smartphone, Table } from "lucide-react";
+import { ArrowRight, DraftingCompass, Globe, MessageCircle, Smartphone, Table } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
 import { FAQ_ITEMS, PRICING } from "@/data/site";
 import { LORENZO_PHOTO } from "@/data/lorenzoPhoto";
@@ -13,6 +13,12 @@ const SERVICES = [
   { icon: Smartphone, title: "App Android", text: "Fix e nuove funzioni in Kotlin / Compose.", price: "da €120", to: "/servizi/app-android-molfetta" },
 ];
 
+const CAD_PACKAGES = [
+  { title: "Ridisegno CAD", text: "Da schizzo, disegno a mano, foto o PDF a planimetria pulita: muri, porte, finestre e layout.", price: "da €50" },
+  { title: "Tavole impianti", text: "Elettrici, meccanici, idrici, climatizzazione e rivelazione incendi, anche da elenco materiali.", price: "da €90" },
+  { title: "Completo / As-built", text: "Aggiornamento tavole, numerazione dispositivi e materiali, elenco elaborati Excel per tipologia.", price: "da €150" },
+];
+
 const ESTIMATES = [
   { id: "landing", name: "Landing page", base: 290, unit: 50, label: "Sezioni extra", min: 0, max: 6 },
   { id: "vetrina", name: "Sito vetrina", base: 590, unit: 60, label: "Pagine extra oltre 6", min: 0, max: 9 },
@@ -20,6 +26,9 @@ const ESTIMATES = [
   { id: "android", name: "Fix / funzione Android", base: 120, unit: 90, label: "Funzioni extra", min: 0, max: 6 },
   { id: "automazione", name: "Automazione", base: 150, unit: 80, label: "Flussi extra", min: 0, max: 7 },
   { id: "assistenza", name: "Assistenza", base: 0, unit: 35, label: "Ore stimate", min: 1, max: 20 },
+  { id: "cad-ridisegno", name: "Ridisegno CAD", base: 50, unit: 40, label: "Tavole extra", min: 0, max: 9 },
+  { id: "cad-impianti", name: "Tavole impianti CAD", base: 90, unit: 70, label: "Tavole extra", min: 0, max: 9 },
+  { id: "cad-asbuilt", name: "Completo / As-built CAD", base: 150, unit: 100, label: "Tavole extra", min: 0, max: 9 },
 ];
 
 const Heading = ({ eyebrow, title }) => (
@@ -35,13 +44,14 @@ const Intro = () => (
     <div className="relative mx-auto max-w-6xl px-4 pb-14 pt-12 text-center sm:px-8 sm:pb-16 sm:pt-16">
       <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-brand-dark">Informatic Point · Molfetta (BA)</p>
       <h1 className="mx-auto mt-4 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-6xl" data-testid="hero-title">
-        Siti, Excel e app per la tua attività.
+        Software e disegno CAD per la tua attività.
       </h1>
       <p className="mx-auto mt-4 max-w-xl text-base text-slate-700 sm:text-lg">Prezzi chiari, preventivo gratuito, un solo referente locale.</p>
       <Link to="/contatti" data-testid="hero-cta-quote" className="mt-7 inline-flex items-center gap-2 rounded-full bg-brand-gradient px-8 py-4 text-sm font-bold text-white shadow-glow transition hover:brightness-110 active:scale-95">
         Preventivo gratuito <ArrowRight className="h-4 w-4" />
       </Link>
-      <div className="mt-12 grid gap-4 text-left sm:grid-cols-3">
+      <h2 className="mt-12 text-left font-display text-2xl font-extrabold tracking-tight text-ink">Software</h2>
+      <div className="mt-4 grid gap-4 text-left sm:grid-cols-3">
         {SERVICES.map((s) => (
           <Link key={s.title} to={s.to} className="group rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-brand/60 hover:shadow-premium">
             <s.icon className="h-7 w-7 text-brand" />
@@ -50,6 +60,23 @@ const Intro = () => (
             <p className="mt-3 flex items-center justify-between text-sm font-extrabold text-ink">{s.price}<ArrowRight className="h-4 w-4 text-brand transition group-hover:translate-x-1" /></p>
           </Link>
         ))}
+      </div>
+      <div className="mt-10 text-left">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="font-display text-2xl font-extrabold tracking-tight text-ink">Disegno CAD</h2>
+          <p className="text-sm font-semibold text-slate-600">Principalmente in AutoCAD</p>
+        </div>
+        <div className="mt-4 grid gap-4 sm:grid-cols-3">
+          {CAD_PACKAGES.map((s) => (
+            <Link key={s.title} to="/servizi" className="group rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-brand/60 hover:shadow-premium">
+              <DraftingCompass className="h-7 w-7 text-brand" />
+              <h3 className="mt-3 font-display text-lg font-bold text-ink">{s.title}</h3>
+              <p className="mt-1 text-sm text-slate-600">{s.text}</p>
+              <p className="mt-3 flex items-center justify-between text-sm font-extrabold text-ink">{s.price}<ArrowRight className="h-4 w-4 text-brand transition group-hover:translate-x-1" /></p>
+            </Link>
+          ))}
+        </div>
+        <p className="mt-4 text-sm leading-relaxed text-slate-600">Trasformo indicazioni, schizzi e materiali in elaborati ordinati. Servono misure o una planimetria di base per la scala corretta; progettazione e firma restano al tecnico abilitato.</p>
       </div>
       <p className="mt-6 text-sm text-slate-600">Anche assistenza informatica da €35/ora e altro: <Link to="/servizi" className="font-bold text-brand-dark underline underline-offset-4">tutti i servizi</Link></p>
     </div>
@@ -68,14 +95,21 @@ const Prices = () => {
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-8 sm:py-16">
         <Heading eyebrow="Prezzi" title="Quanto costa" />
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
-          <ul className="divide-y divide-slate-200 self-start rounded-3xl border border-slate-200 bg-paper px-5">
-            {PRICING.map((p) => (
-              <li key={p.id} className="flex items-baseline justify-between gap-4 py-3.5">
-                <span className="font-display text-sm font-bold text-ink sm:text-base">{p.name}</span>
-                <span className="whitespace-nowrap font-extrabold text-ink">{p.price}</span>
-              </li>
+          <div className="space-y-5 self-start">
+            {["Software", "Disegno CAD"].map((area) => (
+              <div key={area}>
+                <h3 className="mb-2 font-display text-lg font-extrabold text-ink">{area}</h3>
+                <ul className="divide-y divide-slate-200 rounded-3xl border border-slate-200 bg-paper px-5">
+                  {PRICING.filter((p) => p.area === area).map((p) => (
+                    <li key={p.id} className="flex items-baseline justify-between gap-4 py-3.5">
+                      <span className="font-display text-sm font-bold text-ink sm:text-base">{p.name}</span>
+                      <span className="whitespace-nowrap font-extrabold text-ink">{p.price}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
           <div className="rounded-3xl border border-slate-200 bg-paper p-5 sm:p-6">
             <h3 className="font-display text-lg font-bold text-ink">Stima in 10 secondi</h3>
             <label className="mt-4 block text-sm font-semibold text-slate-700">Servizio
@@ -113,7 +147,7 @@ const About = () => (
     <img src={LORENZO_PHOTO} alt="Lorenzo Gabriel de Bari" width="112" height="112" loading="lazy" className="mx-auto h-28 w-28 rounded-full object-cover shadow-premium" />
     <h2 className="mt-5 font-display text-3xl font-extrabold tracking-tight text-ink">Ciao, sono Lorenzo</h2>
     <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-slate-700">
-      Tecnico informatico a Molfetta. Parli sempre con me, dall'idea alla consegna: prezzo confermato prima di iniziare, senza sorprese.
+      Tecnico informatico e disegnatore CAD a Molfetta. Parli sempre con me, dall'idea alla consegna: prezzo confermato prima di iniziare, senza sorprese.
     </p>
     <Link to="/chi-sono" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-dark underline underline-offset-4 hover:text-brand">
       Conoscimi meglio <ArrowRight className="h-4 w-4" />
@@ -137,8 +171,8 @@ const Contact = () => (
 
 const HomePage = () => {
   useSEO({
-    title: "Informatic Point | Siti Web, Excel, App Android a Molfetta",
-    description: "Siti web da €290, tracker Excel da €90, app Android e assistenza informatica a Molfetta e dintorni. Prezzi chiari, preventivo gratuito, contatto WhatsApp.",
+    title: "Informatic Point | Software e Disegno CAD a Molfetta",
+    description: "Software e disegno CAD a Molfetta: siti web da €290, tracker Excel da €90, app Android, ridisegno CAD in AutoCAD da €50 e tavole impianti da €90. Preventivo gratuito su WhatsApp.",
   });
   return (
     <>
