@@ -109,6 +109,12 @@ const FeaturedProducts = ({ compact = false }) => (
             <p className="mt-1 font-semibold text-brand-dark">{product.tagline}</p>
             {!compact && <p className="mt-3 text-sm leading-relaxed text-slate-600">{product.description}</p>}
             <div className="device-frame mt-6 min-w-0"><div className="mb-2 flex items-center gap-1.5 px-2 pt-1" aria-hidden="true"><span className="h-2 w-2 rounded-full bg-[#FFB454]"/><span className="h-2 w-2 rounded-full bg-brand-cyan"/><span className="h-2 w-2 rounded-full bg-iris"/></div>{product.id === "dicoauto" ? <DiCoAutoDemo /> : <BibleNotesDemo />}</div>
+            {product.id === "dicoauto" && (
+              <div className="mt-5 rounded-2xl border border-[#BFE3DE] bg-[#F0FAF8] p-4">
+                <h4 className="font-display text-lg font-extrabold text-ink">Aggiornamenti automatici in app</h4>
+                <p className="mt-1 text-sm leading-relaxed text-slate-600">Gli aggiornamenti di DiCoAuto vengono gestiti direttamente in app, senza bisogno di scaricare manualmente dal web ogni volta.</p>
+              </div>
+            )}
             {product.id === "bible-notes" && (
               <div className="mt-5 rounded-2xl border border-[#BFD7F5] bg-[#F3F8FF] p-4">
                 <h4 className="font-display text-lg font-extrabold text-ink">Prova Bible Notes in anteprima</h4>
