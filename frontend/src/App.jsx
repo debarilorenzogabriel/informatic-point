@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
 import { Component, Suspense, lazy } from "react";
 import Header from "@/components/Header";
@@ -59,6 +59,54 @@ const GrowthPagesWrapper = ({ page }) => {
   return <C />;
 };
 
+const BibleNotesTesterPopup = () => {
+  const [open, setOpen] = useState(false);
+  const closeRef = useRef(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const fromInstagram = params.get("from") === "instagram";
+    const testerHash = window.location.hash === "#biblenotes-tester";
+    if (!fromInstagram && !testerHash) return;
+    try {
+      if (sessionStorage.getItem("bible-notes-tester-popup-closed") === "1") return;
+    } catch {}
+    setOpen(true);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    closeRef.current?.focus();
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") close();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  const close = () => {
+    try { sessionStorage.setItem("bible-notes-tester-popup-closed", "1"); } catch {}
+    setOpen(false);
+  };
+
+  if (!open) return null;
+
+  return (
+    <div className="fixed inset-0 z-[70] flex items-end justify-center bg-slate-950/55 p-4 sm:items-center" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) close(); }}>
+      <section role="dialog" aria-modal="true" aria-labelledby="bible-notes-tester-title" aria-describedby="bible-notes-tester-text" className="relative w-full max-w-md rounded-3xl border border-[#BFD7F5] bg-[#F3F8FF] p-5 shadow-2xl sm:p-6">
+        <button ref={closeRef} type="button" onClick={close} aria-label="Chiudi" className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white text-xl font-bold leading-none text-slate-700 shadow-sm transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#2F7ED8]">×</button>
+        <h2 id="bible-notes-tester-title" className="pr-10 font-display text-2xl font-extrabold text-ink">Prova Bible Notes in anteprima</h2>
+        <p id="bible-notes-tester-text" className="mt-2 text-sm leading-relaxed text-slate-600">Usa lo stesso account Google del Play Store. Il test è in revisione Google: se il secondo link non si apre ancora, riprova dopo l'approvazione. Resta nel test almeno 14 giorni.</p>
+        <div className="mt-4 grid gap-2">
+          <a href="https://groups.google.com/g/bible-notes-tester" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full bg-[#2F7ED8] px-4 py-3 text-center text-sm font-bold text-white transition hover:brightness-110 active:scale-95">1. Unisciti al gruppo tester</a>
+          <a href="https://play.google.com/apps/testing/it.lgdb.biblenotes" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full border border-[#2F7ED8] bg-white px-4 py-3 text-center text-sm font-bold text-[#003087] transition hover:bg-[#E1ECFF] active:scale-95">2. Accetta il test e scarica</a>
+          <button type="button" onClick={close} className="inline-flex items-center justify-center rounded-full px-4 py-2.5 text-center text-sm font-bold text-slate-600 transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#2F7ED8]">Non ora</button>
+        </div>
+      </section>
+    </div>
+  );
+};
+
 const App = () => {
   useLenis();
   useEffect(() => installLocalAnalytics(), []);
@@ -101,6 +149,7 @@ const App = () => {
         </main>
         <Footer />
         <WhatsAppFloat />
+        <BibleNotesTesterPopup />
       </HashRouter>
     </ErrorBoundary>
   );

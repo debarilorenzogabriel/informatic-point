@@ -363,6 +363,8 @@ Object.assign(EXACT, {
   "Usa lo stesso account Google del Play Store. Il test è in revisione Google: se il secondo link non si apre ancora, riprova dopo l'approvazione. Resta nel test almeno 14 giorni.": "Use the same Google account as the Play Store. The test is under Google review: if the second link does not open yet, try again after approval. Stay in the test for at least 14 days.",
   "1. Unisciti al gruppo tester": "1. Join the tester group",
   "2. Accetta il test e scarica": "2. Accept the test and download",
+  "Non ora": "Not now",
+  "Chiudi": "Close",
   "Preview": "Preview",
   "Cerca note demo": "Search demo notes",
   "Cerca nel testo o nei riferimenti...": "Search text or references...",
