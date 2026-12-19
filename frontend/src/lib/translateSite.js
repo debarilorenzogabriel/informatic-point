@@ -404,7 +404,7 @@ Object.assign(EXACT, {
   "File reali, sempre tuoi": "Real files, always yours",
   "DiCoAuto lavora con file reali: se cancelli l'app, i file restano sul computer e puoi tornare a lavorarci manualmente.": "DiCoAuto works with real files: if you delete the app, your files stay on your computer and you can go back to working on them manually.",
   "Prova Bible Notes in anteprima": "Try Bible Notes in preview",
-  "Il test è disponibile: unisciti al gruppo, poi accetta il test e scarica l'app. Usa lo stesso account Google del Play Store e resta nel test almeno 14 giorni.": "The test is available: join the group, then accept the test and download the app. Use the same Google account as the Play Store and stay in the test for at least 14 days.",
+  "Solo Android: il test è disponibile. Unisciti al gruppo, poi accetta il test e scarica l'app. Usa lo stesso account Google del Play Store e resta nel test almeno 14 giorni.": "Android only: the test is available. Join the group, then accept the test and download the app. Use the same Google account as the Play Store and stay in the test for at least 14 days.",
   "1. Unisciti al gruppo tester": "1. Join the tester group",
   "2. Accetta il test e scarica": "2. Accept the test and download",
   "Non ora": "Not now",
