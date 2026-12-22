@@ -124,10 +124,11 @@ const FeaturedProducts = ({ compact = false }) => (
             {product.id === "bible-notes" && (
               <div className="mt-5 rounded-2xl border border-[#BFD7F5] bg-[#F3F8FF] p-4">
                 <h4 className="font-display text-lg font-extrabold text-ink">Prova Bible Notes in anteprima</h4>
-                <p className="mt-1 text-sm leading-relaxed text-slate-600">Solo Android: il test è disponibile. Unisciti al gruppo, poi accetta il test e scarica l'app. Usa lo stesso account Google del Play Store e resta nel test almeno 14 giorni.</p>
+                <p className="mt-1 text-sm leading-relaxed text-slate-600">Android: il test è disponibile. Unisciti al gruppo, poi accetta il test e scarica l'app. Usa lo stesso account Google del Play Store e resta nel test almeno 14 giorni. Su iPhone puoi usare la versione web installabile da Safari: dati solo locali sul dispositivo.</p>
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">
                   <a href="https://groups.google.com/g/bible-notes-tester" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full bg-[#2F7ED8] px-4 py-2.5 text-center text-sm font-bold text-white transition hover:brightness-110 active:scale-95">1. Unisciti al gruppo tester</a>
                   <a href="https://play.google.com/apps/testing/it.lgdb.biblenotes" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full border border-[#2F7ED8] bg-white px-4 py-2.5 text-center text-sm font-bold text-[#003087] transition hover:bg-[#E1ECFF] active:scale-95">2. Accetta il test e scarica</a>
+                  <a href="https://debarilorenzogabriel.github.io/-bible-notes/pwa/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-4 py-2.5 text-center text-sm font-bold text-slate-800 transition hover:bg-slate-50 active:scale-95 sm:col-span-2">🍎 iPhone: apri e installa da Safari</a>
                 </div>
               </div>
             )}
