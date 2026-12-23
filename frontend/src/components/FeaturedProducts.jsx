@@ -155,6 +155,25 @@ const FeaturedProducts = ({ compact = false }) => {
         </Reveal>
       ))}
     </div>
+    <div className="mt-12">
+      <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0078D4]">In arrivo</p>
+      <h3 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-ink">Prossimi prodotti Informatic Point</h3>
+      <p className="mt-2 text-sm leading-relaxed text-slate-600">Strumenti semplici, in lavorazione. Nessuna data promessa: escono quando sono pronti.</p>
+      <div className="mt-6 grid gap-5 sm:grid-cols-2">
+        <article className="rounded-[1.6rem] border border-slate-200 bg-white p-6 shadow-[0_20px_50px_-34px_rgba(7,20,38,.45)]">
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#0078D4] font-display text-xl font-extrabold text-white">PDF</div>
+          <h4 className="mt-5 font-display text-2xl font-extrabold text-ink">PDF Facile</h4>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">Unisci PDF in pochi clic, anche dal menu contestuale di Windows.</p>
+          <p className="mt-4 inline-flex rounded-full bg-[#0078D4] px-3 py-1.5 text-xs font-extrabold text-white">Presto su Microsoft Store</p>
+        </article>
+        <article className="rounded-[1.6rem] border border-slate-200 bg-white p-6 shadow-[0_20px_50px_-34px_rgba(7,20,38,.45)]">
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-600 font-display text-xl font-extrabold text-white">WQ</div>
+          <h4 className="mt-5 font-display text-2xl font-extrabold text-ink">WeddingQuest</h4>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">Il gioco fotografico per gli invitati: sfide, foto e ricordi da condividere.</p>
+          <p className="mt-4 inline-flex rounded-full bg-violet-600 px-3 py-1.5 text-xs font-extrabold text-white">In lavorazione</p>
+        </article>
+      </div>
+    </div>
   </section>
   );
 };
