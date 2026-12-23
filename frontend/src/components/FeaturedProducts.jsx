@@ -123,6 +123,7 @@ const FeaturedProducts = ({ compact = false }) => {
               <div className="mt-5 rounded-2xl border border-[#BFE3DE] bg-[#F0FAF8] p-4">
                 <h4 className="font-display text-lg font-extrabold text-ink">Aggiornamenti automatici in app</h4>
                 <p className="mt-1 text-sm leading-relaxed text-slate-600">Gli aggiornamenti di DiCoAuto vengono gestiti direttamente in app, senza bisogno di scaricare manualmente dal web ogni volta.</p>
+                <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#0078D4] px-3 py-1.5 text-xs font-extrabold text-white"><svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4"><path fill="#fff" d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>Presto su Microsoft Store</p>
               </div>
             )}
             {product.id === "dicoauto" && (
@@ -137,8 +138,8 @@ const FeaturedProducts = ({ compact = false }) => {
                 <p className="mt-1 text-sm leading-relaxed text-slate-600">{bibleText}</p>
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">
                   {showAndroid && <a href="https://groups.google.com/g/bible-notes-tester" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full bg-[#2F7ED8] px-4 py-2.5 text-center text-sm font-bold text-white transition hover:brightness-110 active:scale-95">1. Unisciti al gruppo tester</a>}
-                  {showAndroid && <a href="https://play.google.com/apps/testing/it.lgdb.biblenotes" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full border border-[#2F7ED8] bg-white px-4 py-2.5 text-center text-sm font-bold text-[#003087] transition hover:bg-[#E1ECFF] active:scale-95">2. Accetta il test e scarica</a>}
-                  {showIos && <a href="https://debarilorenzogabriel.github.io/-bible-notes/pwa/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-4 py-2.5 text-center text-sm font-bold text-slate-800 transition hover:bg-slate-50 active:scale-95 sm:col-span-2">🍎 iPhone: apri e installa da Safari</a>}
+                  {showAndroid && <a href="https://play.google.com/apps/testing/it.lgdb.biblenotes" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border border-[#2F7ED8] bg-white px-4 py-2.5 text-center text-sm font-bold text-[#003087] transition hover:bg-[#E1ECFF] active:scale-95"><svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0"><path fill="#00D2FF" d="M3 2.5v19l11-9.5z"/><path fill="#FFE45C" d="m14 12 3.2-2.8L5.5 2.7z"/><path fill="#FF3A44" d="m14 12 3.2 2.8-11.7 6.5z"/><path fill="#00F076" d="m17.2 9.2 3.6 2c.8.5.8 1.6 0 2.1l-3.6 2L14 12z"/></svg><span>2. Accetta il test e scarica</span></a>}
+                  {showIos && <a href="https://debarilorenzogabriel.github.io/-bible-notes/pwa/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-center text-sm font-bold text-slate-800 transition hover:bg-slate-50 active:scale-95 sm:col-span-2"><svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" stroke="#0A84FF" strokeWidth="2.2" strokeLinecap="round"><path d="M12 3 5.5 15M12 3l6.5 12M8 9.5h8M4 15.5h16M7 21l3-5.5M17 21l-3-5.5"/></svg><span>iPhone: apri e installa da Safari</span></a>}
                 </div>
               </div>
             )}
