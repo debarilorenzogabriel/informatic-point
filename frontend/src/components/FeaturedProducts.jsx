@@ -117,13 +117,13 @@ const FeaturedProducts = ({ compact = false }) => {
             {!compact && <span className="inline-flex w-fit rounded-full bg-brand/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-brand-dark">{product.badge}</span>}
             <h3 className={`${compact ? "" : "mt-4 "}font-display text-3xl font-extrabold tracking-tight text-ink`}>{product.name}</h3>
             <p className="mt-1 font-semibold text-brand-dark">{product.tagline}</p>
+            {product.id === "dicoauto" && (<p className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#0078D4] px-3 py-1.5 text-xs font-extrabold text-white"><svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4"><path fill="#fff" d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>Presto su Microsoft Store</p>)}
             {!compact && <p className="mt-3 text-sm leading-relaxed text-slate-600">{product.description}</p>}
             <div className="device-frame mt-6 min-w-0"><div className="mb-2 flex items-center gap-1.5 px-2 pt-1" aria-hidden="true"><span className="h-2 w-2 rounded-full bg-[#FFB454]"/><span className="h-2 w-2 rounded-full bg-brand-cyan"/><span className="h-2 w-2 rounded-full bg-iris"/></div>{product.id === "dicoauto" ? <DiCoAutoDemo /> : <BibleNotesDemo />}</div>
             {product.id === "dicoauto" && (
               <div className="mt-5 rounded-2xl border border-[#BFE3DE] bg-[#F0FAF8] p-4">
                 <h4 className="font-display text-lg font-extrabold text-ink">Aggiornamenti automatici in app</h4>
                 <p className="mt-1 text-sm leading-relaxed text-slate-600">Gli aggiornamenti di DiCoAuto vengono gestiti direttamente in app, senza bisogno di scaricare manualmente dal web ogni volta.</p>
-                <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#0078D4] px-3 py-1.5 text-xs font-extrabold text-white"><svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4"><path fill="#fff" d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>Presto su Microsoft Store</p>
               </div>
             )}
             {product.id === "dicoauto" && (
