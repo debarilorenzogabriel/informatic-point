@@ -3,6 +3,7 @@ import { ArrowUpRight, BookOpen, Check, FileCheck2, FileText, Smartphone, Tags }
 import { FEATURED_PRODUCTS } from "@/data/site";
 import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
+import { getPlatform } from "@/lib/platform";
 
 /* Demo interattive chiaramente simulate: nessun dato reale, nessuno screenshot. */
 const inputCls = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-brand/60";
@@ -96,7 +97,16 @@ const BibleNotesDemo = () => {
   );
 };
 
-const FeaturedProducts = ({ compact = false }) => (
+const FeaturedProducts = ({ compact = false }) => {
+  const platform = getPlatform();
+  const showAndroid = platform !== "ios";
+  const showIos = platform !== "android";
+  const bibleText = platform === "ios"
+    ? "Su iPhone e iPad puoi usare la versione web installabile da Safari: dati solo locali sul dispositivo."
+    : platform === "android"
+      ? "Android: il test è disponibile. Unisciti al gruppo, poi accetta il test e scarica l'app. Usa lo stesso account Google del Play Store e resta nel test almeno 14 giorni."
+      : "Android: il test è disponibile. Unisciti al gruppo, poi accetta il test e scarica l'app. Usa lo stesso account Google del Play Store e resta nel test almeno 14 giorni. Su iPhone puoi usare la versione web installabile da Safari: dati solo locali sul dispositivo.";
+  return (
   <section id="prodotti-di-punta" className={`mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-8 ${compact ? "py-14 sm:py-16" : "py-16 sm:py-20 lg:py-24"}`}>
     <SectionHeading eyebrow="Lavori" title={compact ? "Prova i miei prodotti" : "DiCoAuto e Bible Notes, da provare subito"}
       subtitle={compact ? "Preview interattive dei prodotti reali: tocca e compila." : "Demo interattive simulate, non screenshot: compila i campi e vedi il flusso. I repository reali sono su GitHub."} />
@@ -124,11 +134,11 @@ const FeaturedProducts = ({ compact = false }) => (
             {product.id === "bible-notes" && (
               <div className="mt-5 rounded-2xl border border-[#BFD7F5] bg-[#F3F8FF] p-4">
                 <h4 className="font-display text-lg font-extrabold text-ink">Prova Bible Notes in anteprima</h4>
-                <p className="mt-1 text-sm leading-relaxed text-slate-600">Android: il test è disponibile. Unisciti al gruppo, poi accetta il test e scarica l'app. Usa lo stesso account Google del Play Store e resta nel test almeno 14 giorni. Su iPhone puoi usare la versione web installabile da Safari: dati solo locali sul dispositivo.</p>
+                <p className="mt-1 text-sm leading-relaxed text-slate-600">{bibleText}</p>
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                  <a href="https://groups.google.com/g/bible-notes-tester" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full bg-[#2F7ED8] px-4 py-2.5 text-center text-sm font-bold text-white transition hover:brightness-110 active:scale-95">1. Unisciti al gruppo tester</a>
-                  <a href="https://play.google.com/apps/testing/it.lgdb.biblenotes" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full border border-[#2F7ED8] bg-white px-4 py-2.5 text-center text-sm font-bold text-[#003087] transition hover:bg-[#E1ECFF] active:scale-95">2. Accetta il test e scarica</a>
-                  <a href="https://debarilorenzogabriel.github.io/-bible-notes/pwa/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-4 py-2.5 text-center text-sm font-bold text-slate-800 transition hover:bg-slate-50 active:scale-95 sm:col-span-2">🍎 iPhone: apri e installa da Safari</a>
+                  {showAndroid && <a href="https://groups.google.com/g/bible-notes-tester" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full bg-[#2F7ED8] px-4 py-2.5 text-center text-sm font-bold text-white transition hover:brightness-110 active:scale-95">1. Unisciti al gruppo tester</a>}
+                  {showAndroid && <a href="https://play.google.com/apps/testing/it.lgdb.biblenotes" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full border border-[#2F7ED8] bg-white px-4 py-2.5 text-center text-sm font-bold text-[#003087] transition hover:bg-[#E1ECFF] active:scale-95">2. Accetta il test e scarica</a>}
+                  {showIos && <a href="https://debarilorenzogabriel.github.io/-bible-notes/pwa/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-4 py-2.5 text-center text-sm font-bold text-slate-800 transition hover:bg-slate-50 active:scale-95 sm:col-span-2">🍎 iPhone: apri e installa da Safari</a>}
                 </div>
               </div>
             )}
@@ -145,6 +155,7 @@ const FeaturedProducts = ({ compact = false }) => (
       ))}
     </div>
   </section>
-);
+  );
+};
 
 export default FeaturedProducts;

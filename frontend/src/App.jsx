@@ -7,6 +7,7 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { useLenis } from "@/hooks/useLenis";
 import { installLocalAnalytics } from "@/lib/analytics";
 import { installEnglishTranslator } from "@/lib/translateSite";
+import { getPlatform } from "@/lib/platform";
 const HomePage = lazy(() => import("@/pages/HomePage"));
 const ServiziPage = lazy(() => import("@/pages/ServiziPage"));
 const PortfolioPage = lazy(() => import("@/pages/PortfolioPage"));
@@ -91,16 +92,25 @@ const BibleNotesTesterPopup = () => {
 
   if (!open) return null;
 
+  const platform = getPlatform();
+  const showAndroid = platform !== "ios";
+  const showIos = platform !== "android";
+  const text = platform === "ios"
+    ? "Su iPhone e iPad puoi usare la versione web installabile da Safari: dati solo locali sul dispositivo."
+    : platform === "android"
+      ? "Android: il test è disponibile. Unisciti al gruppo, poi accetta il test e scarica l'app. Usa lo stesso account Google del Play Store e resta nel test almeno 14 giorni."
+      : "Android: il test è disponibile. Unisciti al gruppo, poi accetta il test e scarica l'app. Usa lo stesso account Google del Play Store e resta nel test almeno 14 giorni. Su iPhone puoi usare la versione web installabile da Safari: dati solo locali sul dispositivo.";
+
   return (
     <div className="fixed inset-0 z-[70] flex items-end justify-center bg-slate-950/55 p-4 sm:items-center" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) close(); }}>
       <section role="dialog" aria-modal="true" aria-labelledby="bible-notes-tester-title" aria-describedby="bible-notes-tester-text" className="relative w-full max-w-md rounded-3xl border border-[#BFD7F5] bg-[#F3F8FF] p-5 shadow-2xl sm:p-6">
         <button ref={closeRef} type="button" onClick={close} aria-label="Chiudi" className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white text-xl font-bold leading-none text-slate-700 shadow-sm transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#2F7ED8]">×</button>
         <h2 id="bible-notes-tester-title" className="pr-10 font-display text-2xl font-extrabold text-ink">Prova Bible Notes in anteprima</h2>
-        <p id="bible-notes-tester-text" className="mt-2 text-sm leading-relaxed text-slate-600">Android: il test è disponibile. Unisciti al gruppo, poi accetta il test e scarica l'app. Usa lo stesso account Google del Play Store e resta nel test almeno 14 giorni. Su iPhone puoi usare la versione web installabile da Safari: dati solo locali sul dispositivo.</p>
+        <p id="bible-notes-tester-text" className="mt-2 text-sm leading-relaxed text-slate-600">{text}</p>
         <div className="mt-4 grid gap-2">
-          <a href="https://groups.google.com/g/bible-notes-tester" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full bg-[#2F7ED8] px-4 py-3 text-center text-sm font-bold text-white transition hover:brightness-110 active:scale-95">1. Unisciti al gruppo tester</a>
-          <a href="https://play.google.com/apps/testing/it.lgdb.biblenotes" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full border border-[#2F7ED8] bg-white px-4 py-3 text-center text-sm font-bold text-[#003087] transition hover:bg-[#E1ECFF] active:scale-95">2. Accetta il test e scarica</a>
-          <a href="https://debarilorenzogabriel.github.io/-bible-notes/pwa/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-4 py-3 text-center text-sm font-bold text-slate-800 transition hover:bg-slate-50 active:scale-95">🍎 iPhone: apri e installa da Safari</a>
+          {showAndroid && <a href="https://groups.google.com/g/bible-notes-tester" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full bg-[#2F7ED8] px-4 py-3 text-center text-sm font-bold text-white transition hover:brightness-110 active:scale-95">1. Unisciti al gruppo tester</a>}
+          {showAndroid && <a href="https://play.google.com/apps/testing/it.lgdb.biblenotes" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full border border-[#2F7ED8] bg-white px-4 py-3 text-center text-sm font-bold text-[#003087] transition hover:bg-[#E1ECFF] active:scale-95">2. Accetta il test e scarica</a>}
+          {showIos && <a href="https://debarilorenzogabriel.github.io/-bible-notes/pwa/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-4 py-3 text-center text-sm font-bold text-slate-800 transition hover:bg-slate-50 active:scale-95">🍎 iPhone: apri e installa da Safari</a>}
           <button type="button" onClick={close} className="inline-flex items-center justify-center rounded-full px-4 py-2.5 text-center text-sm font-bold text-slate-600 transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#2F7ED8]">Non ora</button>
         </div>
       </section>
